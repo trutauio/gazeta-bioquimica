@@ -1,0 +1,2283 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>A Gazeta da Bioquímica — Ed. 1.0 • Guia Definitivo Prova Final</title>
+
+  <!-- Meta Tags PWA / Web App Mobile -->
+  <meta name="theme-color" content="#24201b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Gazeta BioQ" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='26' fill='%2324201b'/%3E%3Crect x='10' y='10' width='108' height='108' rx='20' fill='none' stroke='%23fbf6eb' stroke-width='4'/%3E%3Ctext x='64' y='74' text-anchor='middle' font-family='Georgia,serif' font-weight='bold' font-size='52' fill='%23fbf6eb'%3EBQ%3C/text%3E%3Ccircle cx='34' cy='96' r='6' fill='%231b5e4b'/%3E%3Ccircle cx='64' cy='96' r='6' fill='%23b0741a'/%3E%3Ccircle cx='94' cy='96' r='6' fill='%239e3a26'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts com fallback seguro -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS — PAPEL JORNAL SÉPIA BIOQUÍMICO & MODO NOTURNO
+       ========================================================================== */
+    :root {
+      --bg-paper: #efe8d8;
+      --bg-paper-deep: #e2d7be;
+      --bg-card: #f7f1e3;
+      --bg-subtle: #e9dfc9;
+      --bg-nav: rgba(239, 232, 216, 0.97);
+      --border-editorial: #cfc3aa;
+      --border-strong: #24201b;
+      --text-main: #1f1b16;
+      --text-muted: #4a4137;
+
+      --emerald: #1b5e4b;
+      --emerald-bg: #dcebe6;
+      --emerald-border: #8ebcb0;
+
+      --terracotta: #9e3a26;
+      --terracotta-bg: #f6e4df;
+      --terracotta-border: #d49f93;
+
+      --amber: #b0741a;
+      --amber-bg: #f5ebd2;
+      --amber-border: #d7b878;
+
+      --navy: #1d4e68;
+      --navy-bg: #dfebf0;
+      --navy-border: #9bc0cf;
+
+      --es-bg: rgba(27, 94, 75, 0.11);
+      --es-text: #124436;
+
+      --svg-bg: #efe7d4;
+
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-serif: 'Merriweather', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      --radius: 10px;
+      --shadow-sm: 0 2px 8px rgba(31, 27, 22, 0.07);
+      --shadow-md: 0 6px 22px rgba(31, 27, 22, 0.12);
+    }
+
+    body.dark-mode {
+      --bg-paper: #131514;
+      --bg-paper-deep: #0d0f0e;
+      --bg-card: #1c201e;
+      --bg-subtle: #252a27;
+      --bg-nav: rgba(19, 21, 20, 0.97);
+      --border-editorial: #373f3b;
+      --border-strong: #dcd0ba;
+      --text-main: #ede6da;
+      --text-muted: #bfb4a2;
+
+      --emerald: #52c7a4;
+      --emerald-bg: #162e27;
+      --emerald-border: #2e6656;
+
+      --terracotta: #ea836e;
+      --terracotta-bg: #331f1b;
+      --terracotta-border: #7a3e33;
+
+      --amber: #eeb95a;
+      --amber-bg: #302614;
+      --amber-border: #735726;
+
+      --navy: #7ec2df;
+      --navy-bg: #182a33;
+      --navy-border: #365c72;
+
+      --es-bg: rgba(82, 199, 164, 0.16);
+      --es-text: #8be0c6;
+
+      --svg-bg: #161918;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.42);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.58);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      background-color: var(--bg-paper);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .es {
+      font-style: italic;
+      font-weight: 600;
+      color: var(--es-text);
+      background: var(--es-bg);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    /* ==========================================================================
+       TABELAS — CONTRASTE PERFEITO AA/AAA NOS DOIS TEMAS
+       ========================================================================== */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 14px 0;
+      border-radius: 8px;
+      border: 1px solid var(--border-editorial);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      background: #f8f3e6;
+    }
+
+    thead th {
+      background-color: #24201b !important;
+      color: #fbf6eb !important;
+      font-family: var(--font-sans);
+      font-weight: 700 !important;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 10px 12px;
+      text-align: left;
+      border: 1px solid #3c352d;
+      opacity: 1 !important;
+    }
+
+    thead th .es {
+      color: #f5e2bc !important;
+      background: rgba(251, 246, 235, 0.14) !important;
+      opacity: 1 !important;
+    }
+
+    tbody td {
+      background-color: #f8f3e6;
+      color: #1f1b16 !important;
+      border: 1px solid #cfc3aa;
+      padding: 9px 12px;
+      text-align: left;
+      vertical-align: top;
+      opacity: 1 !important;
+    }
+
+    tbody tr:nth-child(even) td { background-color: #efe7d4; }
+
+    body.dark-mode table { background: #1c201e; }
+    body.dark-mode thead th {
+      background-color: #0d0f0e !important;
+      color: #fbf6eb !important;
+      border: 1px solid #373f3b;
+      border-bottom: 2px solid #b0741a !important;
+      opacity: 1 !important;
+    }
+    body.dark-mode tbody td { background-color: #1c201e; color: #ede6da !important; border: 1px solid #373f3b; opacity: 1 !important; }
+    body.dark-mode tbody tr:nth-child(even) td { background-color: #242926; }
+
+    /* ==========================================================================
+       MASTHEAD & NAVEGAÇÃO
+       ========================================================================== */
+    .masthead {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 22px 20px 16px;
+      text-align: center;
+      border-bottom: 4px double var(--border-strong);
+    }
+
+    .masthead-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-editorial);
+      border-bottom: 1px solid var(--border-editorial);
+      padding: 6px 0;
+      margin-bottom: 12px;
+    }
+
+    .ed-badge {
+      background: var(--emerald);
+      color: #fbf6eb;
+      padding: 2px 8px;
+      border-radius: 5px;
+      font-weight: 700;
+    }
+
+    .masthead h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.95rem, 5vw, 3.45rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .masthead-sub {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(0.9rem, 2vw, 1.05rem);
+      color: var(--emerald);
+      margin-bottom: 12px;
+    }
+
+    .scope-pill {
+      display: inline-block;
+      background: #24201b;
+      color: #fbf6eb;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+      font-weight: 700;
+    }
+    body.dark-mode .scope-pill { background: #fbf6eb; color: #131514; }
+
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-nav);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-editorial);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .nav-links { display: flex; flex-wrap: wrap; gap: 4px; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 8px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+    .nav-links a:hover { background: var(--bg-card); border-color: var(--border-editorial); color: var(--emerald); }
+
+    .nav-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .search-box { position: relative; display: flex; align-items: center; }
+    .search-box input {
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      padding: 6px 10px 6px 28px;
+      border: 1px solid var(--border-editorial);
+      border-radius: 8px;
+      background: var(--bg-card);
+      width: 175px;
+      color: var(--text-main);
+      outline: none;
+    }
+    .search-box input:focus { border-color: var(--emerald); }
+    .search-icon { position: absolute; left: 8px; font-size: 0.8rem; pointer-events: none; }
+    .search-count { font-family: var(--font-mono); font-size: 0.72rem; color: var(--terracotta); margin-left: 5px; font-weight: 700; }
+
+    .btn {
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-editorial);
+      background: var(--bg-card);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .btn:hover { border-color: var(--emerald); color: var(--emerald); }
+    .btn-peg.active { background: var(--terracotta); color: #fbf6eb; border-color: var(--terracotta); }
+
+    .progress-bar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.76rem;
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+    }
+    .progress-track { flex: 1; height: 8px; background: var(--border-editorial); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--emerald), var(--amber)); transition: width 0.3s ease; }
+
+    /* ==========================================================================
+       CONTEÚDO, MÓDULOS, CAIXAS & WIDGETS INLINE
+       ========================================================================== */
+    .container { max-width: 1240px; margin: 0 auto; padding: 24px 18px 60px; }
+    .module-section { margin-bottom: 46px; scroll-margin-top: 120px; }
+
+    .module-header {
+      border-top: 3px solid var(--border-strong);
+      border-bottom: 1px solid var(--border-strong);
+      padding: 13px 0;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .module-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--terracotta);
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .module-header h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.45rem, 3vw, 2.05rem);
+      color: var(--emerald);
+      line-height: 1.15;
+    }
+
+    .weight-pill {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--terracotta-bg);
+      color: var(--terracotta);
+      border: 1px solid var(--terracotta-border);
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-editorial);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 1px solid var(--border-editorial);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .card-title { font-family: var(--font-display); font-size: clamp(1.18rem, 2.2vw, 1.5rem); color: var(--text-main); line-height: 1.2; }
+    .card-badge {
+      font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: var(--emerald);
+      background: var(--emerald-bg); border: 1px solid var(--emerald-border); padding: 3px 8px; border-radius: 6px; display: inline-block; margin-bottom: 5px;
+    }
+
+    .mastered-label {
+      display: inline-flex; align-items: center; gap: 7px; font-size: 0.8rem; font-weight: 600;
+      color: var(--emerald); background: var(--emerald-bg); border: 1px solid var(--emerald-border);
+      padding: 5px 11px; border-radius: 8px; cursor: pointer; user-select: none;
+    }
+    .mastered-label input { accent-color: var(--emerald); width: 15px; height: 15px; cursor: pointer; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 900px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .card { padding: 17px 15px; }
+      .search-box input { width: 135px; }
+    }
+
+    h3 { font-family: var(--font-serif); font-size: 1.02rem; color: var(--emerald); margin: 13px 0 7px; }
+    h3:first-child { margin-top: 0; }
+    p { margin-bottom: 9px; font-size: 0.92rem; }
+    ul, ol { margin: 0 0 11px 20px; font-size: 0.91rem; }
+    li { margin-bottom: 5px; }
+
+    .mono {
+      font-family: var(--font-mono); font-size: 0.84em; background: var(--bg-subtle);
+      color: var(--text-main); padding: 1px 5px; border-radius: 4px; font-weight: 700;
+    }
+
+    .box { border-radius: 8px; padding: 13px 15px; margin: 12px 0; font-size: 0.89rem; }
+    .box-peg { background: var(--terracotta-bg); border: 1px solid var(--terracotta-border); border-left: 5px solid var(--terracotta); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .box-peg-title { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: var(--terracotta); margin-bottom: 5px; }
+    .box-macete { background: var(--emerald-bg); border: 1px solid var(--emerald-border); border-left: 5px solid var(--emerald); }
+    .box-macete-title { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: var(--emerald); margin-bottom: 5px; }
+    .box-alerta { background: var(--amber-bg); border: 1px solid var(--amber-border); border-left: 5px solid var(--amber); }
+    .box-alerta-title { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: var(--amber); margin-bottom: 5px; }
+
+    .formula-box {
+      background: var(--emerald-bg); border: 1px solid var(--emerald-border); border-radius: 8px;
+      padding: 10px 14px; margin: 10px 0; font-family: var(--font-mono); font-size: 0.88rem; color: var(--emerald); text-align: center; font-weight: 700;
+    }
+
+    /* Modo Pegadinhas */
+    body.peg-mode .box-peg { box-shadow: 0 0 0 3px rgba(158, 58, 38, 0.3), 0 8px 20px rgba(158, 58, 38, 0.16); transform: scale(1.01); }
+    body.peg-mode .card > .grid-2 > div > p,
+    body.peg-mode .card > .grid-2 > div > ul { opacity: 0.5; }
+    body.peg-mode .box-peg, body.peg-mode .box-peg * { opacity: 1 !important; }
+
+    mark.search-hl { background: #e5b84b; color: #141210; padding: 0 2px; border-radius: 3px; }
+
+    /* ==========================================================================
+       WIDGETS INTERATIVOS INLINE
+       ========================================================================== */
+    .widget-box {
+      background: var(--bg-paper);
+      border: 2px solid var(--border-editorial);
+      border-top: 4px solid var(--emerald);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin: 16px 0;
+    }
+    .widget-title {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--emerald);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .pill-btn {
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 7px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border-editorial);
+      background: var(--bg-card);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .pill-btn:hover { border-color: var(--emerald); }
+    .pill-btn.active { background: #24201b; color: #fbf6eb; border-color: #24201b; }
+    body.dark-mode .pill-btn.active { background: #fbf6eb; color: #131514; border-color: #fbf6eb; }
+
+    .widget-out {
+      background: var(--bg-card);
+      border: 1px solid var(--border-editorial);
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-size: 0.9rem;
+    }
+
+    /* Vitaminas Grid */
+    .vit-btn-group { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .vit-chip {
+      padding: 8px 12px; border-radius: 8px; font-family: var(--font-mono); font-size: 0.82rem; font-weight: 700;
+      border: 2px solid var(--border-editorial); background: var(--bg-card); color: var(--text-main); cursor: pointer;
+    }
+    .vit-chip.lipo { border-color: var(--amber-border); }
+    .vit-chip.hidro { border-color: var(--navy-border); }
+    .vit-chip.active.lipo { background: var(--amber); color: #fbf6eb; border-color: var(--amber); }
+    .vit-chip.active.hidro { background: var(--navy); color: #fbf6eb; border-color: var(--navy); }
+
+    /* ==========================================================================
+       ARENA DE MINI-JOGOS & SIMULADO / QUIZ
+       ========================================================================== */
+    .tabs-shell { background: var(--bg-card); border: 2px solid var(--border-strong); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-md); }
+    .tabs-bar { display: flex; flex-wrap: wrap; background: #24201b; padding: 8px 10px 0; gap: 6px; }
+    body.dark-mode .tabs-bar { background: #0d0f0e; border-bottom: 1px solid var(--border-editorial); }
+    .tab-btn {
+      font-family: var(--font-sans); font-size: 0.81rem; font-weight: 700; padding: 10px 12px; border: none;
+      border-radius: 8px 8px 0 0; background: rgba(251, 246, 235, 0.12); color: #fbf6eb; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--bg-card); color: var(--emerald); }
+    .tab-panel { display: none; padding: 20px; }
+    .tab-panel.active { display: block; }
+    @media (max-width: 768px) { .tab-panel { padding: 14px; } }
+
+    .xp-banner {
+      background: #24201b; color: #fbf6eb; padding: 13px 18px; border-radius: var(--radius);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;
+    }
+    body.dark-mode .xp-banner { background: #1c201e; border: 1px solid var(--border-editorial); }
+    .stat-pill { font-family: var(--font-mono); font-size: 0.77rem; padding: 4px 10px; border-radius: 999px; background: rgba(251, 246, 235, 0.16); color: #fbf6eb; font-weight: 700; }
+    .stat-pill.ok { background: #1b5e4b; }
+    .stat-pill.err { background: #9e3a26; }
+    .stat-pill.xp { background: #b0741a; }
+
+    .game-card {
+      background: var(--bg-paper); border: 1px solid var(--border-editorial); border-radius: var(--radius);
+      padding: 18px 20px; margin-top: 10px;
+    }
+    .game-prompt { font-size: 1.02rem; font-weight: 700; color: var(--text-main); margin-bottom: 14px; line-height: 1.45; }
+    .game-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 640px) { .game-opts { grid-template-columns: 1fr; } }
+    .game-opt-btn {
+      padding: 12px 14px; border-radius: 8px; border: 2px solid var(--border-editorial);
+      background: var(--bg-card); color: var(--text-main); font-size: 0.89rem; font-weight: 600; cursor: pointer; text-align: left;
+    }
+    .game-opt-btn:hover:not(:disabled) { border-color: var(--emerald); background: var(--emerald-bg); }
+    .game-opt-btn.correct { background: var(--emerald-bg); border-color: var(--emerald); color: var(--emerald); }
+    .game-opt-btn.wrong { background: var(--terracotta-bg); border-color: var(--terracotta); color: var(--terracotta); }
+
+    /* Simulado e Gerador */
+    .quiz-card {
+      background: var(--bg-card); border: 1px solid var(--border-editorial); border-radius: var(--radius);
+      padding: 18px 20px; margin-bottom: 14px; box-shadow: var(--shadow-sm);
+    }
+    .quiz-q { font-weight: 700; font-size: 0.94rem; color: var(--text-main); margin-bottom: 11px; }
+    .quiz-tag {
+      font-family: var(--font-mono); font-size: 0.7rem; background: var(--terracotta-bg); color: var(--terracotta);
+      border: 1px solid var(--terracotta-border); padding: 2px 7px; border-radius: 5px; margin-right: 6px; vertical-align: middle;
+    }
+    .quiz-options { display: flex; flex-direction: column; gap: 7px; }
+    .quiz-opt {
+      text-align: left; padding: 10px 13px; border: 1px solid var(--border-editorial); border-radius: 8px;
+      background: var(--bg-paper); font-family: var(--font-sans); font-size: 0.89rem; cursor: pointer; color: var(--text-main);
+    }
+    .quiz-opt:hover:not(:disabled) { border-color: var(--emerald); background: var(--emerald-bg); }
+    .quiz-opt.selected { border: 2px solid var(--emerald); background: var(--emerald-bg); color: var(--emerald); font-weight: 700; }
+    .quiz-opt.correct { background: var(--emerald-bg); border-color: var(--emerald); color: var(--emerald); font-weight: 700; }
+    .quiz-opt.wrong { background: var(--terracotta-bg); border-color: var(--terracotta); color: var(--terracotta); }
+    .quiz-feedback { display: none; margin-top: 11px; padding: 11px 13px; border-radius: 8px; font-size: 0.87rem; background: var(--bg-subtle); border-left: 4px solid var(--emerald); }
+
+    .qfilter-btn {
+      font-family: var(--font-sans); font-size: 0.78rem; font-weight: 600; padding: 7px 11px;
+      border-radius: 999px; border: 1px solid var(--border-editorial); background: var(--bg-paper); color: var(--text-main); cursor: pointer;
+    }
+    .qfilter-btn.active { background: #24201b; color: #fbf6eb; border-color: #24201b; }
+    body.dark-mode .qfilter-btn.active { background: #fbf6eb; color: #131514; border-color: #fbf6eb; }
+
+    .gen-dot {
+      width: 28px; height: 26px; border-radius: 6px; border: 1px solid rgba(251, 246, 235, 0.28);
+      background: rgba(251, 246, 235, 0.08); color: #fbf6eb; font-family: var(--font-mono); font-size: 0.73rem; font-weight: 700; cursor: pointer;
+    }
+    .gen-dot.answered { background: #1d4e68; border-color: #7ec2df; }
+    .gen-dot.ok { background: #1b5e4b; border-color: #52c7a4; }
+    .gen-dot.err { background: #9e3a26; border-color: #ea836e; }
+
+    /* ==========================================================================
+       LOCK SCREEN, MODAL, MOBILE BAR & FOOTER
+       ========================================================================== */
+    .lock-overlay {
+      position: fixed; inset: 0; z-index: 9999;
+      background: linear-gradient(145deg, var(--bg-paper) 0%, var(--bg-paper-deep) 100%);
+      display: flex; align-items: center; justify-content: center; padding: 20px;
+    }
+    .lock-overlay.hidden { display: none; }
+    .lock-card {
+      width: 100%; max-width: 440px; background: var(--bg-card); border: 2px solid var(--border-strong);
+      border-radius: 14px; padding: 30px 26px; text-align: center; box-shadow: var(--shadow-md);
+    }
+    .lock-kicker { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--terracotta); border-bottom: 1px solid var(--border-editorial); padding-bottom: 8px; margin-bottom: 14px; }
+    .lock-card h2 { font-family: var(--font-display); font-size: 1.85rem; color: var(--text-main); line-height: 1.1; margin-bottom: 8px; }
+    .lock-input {
+      width: 100%; padding: 12px 14px; font-family: var(--font-mono); font-size: 1.05rem; text-align: center;
+      letter-spacing: 0.12em; text-transform: uppercase; border: 2px solid var(--border-editorial); border-radius: 10px;
+      background: var(--bg-paper); color: var(--emerald); margin-bottom: 12px; outline: none;
+    }
+    .lock-btn { width: 100%; padding: 12px 16px; border: none; border-radius: 10px; background: #24201b; color: #fbf6eb; font-size: 0.94rem; font-weight: 700; cursor: pointer; }
+    body.dark-mode .lock-btn { background: #fbf6eb; color: #131514; }
+    .lock-err { color: var(--terracotta); font-size: 0.83rem; font-weight: 600; margin-top: 10px; min-height: 20px; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 9500; background: rgba(15, 20, 25, 0.65);
+      backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box { width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto; background: var(--bg-card); border: 2px solid var(--border-strong); border-radius: 14px; padding: 22px; box-shadow: var(--shadow-md); }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-editorial); padding-bottom: 11px; margin-bottom: 13px; }
+    .modal-head h3 { margin: 0; font-family: var(--font-display); font-size: 1.3rem; color: var(--emerald); }
+    .modal-close { background: var(--bg-subtle); color: var(--text-main); border: 1px solid var(--border-editorial); border-radius: 8px; width: 34px; height: 34px; font-size: 1.1rem; cursor: pointer; }
+
+    .mobile-appbar { display: none; }
+    @media (max-width: 768px) {
+      body { padding-bottom: 72px; }
+      .mobile-appbar {
+        position: fixed; bottom: 0; left: 0; right: 0; z-index: 200; background: #24201b; color: #fbf6eb;
+        display: grid; grid-template-columns: repeat(6, 1fr); border-top: 2px solid #0d0f0e;
+        padding-bottom: env(safe-area-inset-bottom); box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.25);
+      }
+      .mobile-appbar a, .mobile-appbar button {
+        background: none; border: none; color: #fbf6eb; text-decoration: none; font-family: var(--font-sans);
+        font-size: 0.68rem; font-weight: 600; padding: 9px 2px; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer;
+      }
+      .mobile-appbar span.ico { font-size: 1.1rem; line-height: 1; }
+    }
+
+    .footer { text-align: center; padding: 26px 20px; border-top: 3px double var(--border-strong); color: var(--text-muted); font-size: 0.84rem; font-family: var(--font-serif); }
+
+    @media print {
+      .sticky-nav, .widget-box, #arena-jogos, #simulado-quiz, .mastered-label, .btn, .mobile-appbar, .lock-overlay, .modal-backdrop { display: none !important; }
+      body { background: #fff; color: #111; font-size: 10.5pt; }
+      .card { box-shadow: none; break-inside: avoid; border: 1px solid #ccc; background: #fff; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TELA DE ACESSO PRIVADO -->
+  <div class="lock-overlay" id="lockOverlay" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+    <div class="lock-card">
+      <div class="lock-kicker">Edição Privada da Turma • Ed. 1.0 • Bioquímica I</div>
+      <h2 id="lockTitle">A Gazeta da Bioquímica</h2>
+      <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:16px;">Guia Definitivo em Portunhol Estratégico (Ordem Reversa da Final) • Widgets Interativos • Arena de 5 Mini-Jogos • Simulado 40Q &amp; Quiz Cronometrado.</p>
+      <input type="text" id="lockInput" class="lock-input" placeholder="CÓDIGO DE ACESSO" autocomplete="off" />
+      <button type="button" id="lockBtn" class="lock-btn">🔓 Desbloquear Edição</button>
+      <div class="lock-err" id="lockErr"></div>
+    </div>
+  </div>
+
+  <!-- MODAL INSTALAR / COMPARTILHAR -->
+  <div class="modal-backdrop" id="shareModal" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="shareTitle">📲 Instalar App &amp; Compartilhar</h3>
+        <button type="button" class="modal-close" id="closeShareModal" aria-label="Fechar">✕</button>
+      </div>
+      <p style="font-size:0.89rem;">Salve <strong>A Gazeta da Bioquímica (Ed. 1.0)</strong> na tela inicial do celular:</p>
+      <div class="box box-macete" style="margin:10px 0;">
+        <div class="box-macete-title">📱 Instalação Rápida (PWA)</div>
+        <ol style="margin-bottom:0; font-size:0.84rem;">
+          <li><strong>Android (Chrome):</strong> menu (<strong>⋮</strong>) → <em>"Adicionar à tela inicial"</em>.</li>
+          <li><strong>iPhone (Safari):</strong> <strong>Compartilhar (⬆️)</strong> → <em>"Adicionar à Tela de Início"</em>.</li>
+          <li><strong>Atualizações:</strong> use o botão <strong>🔄 Atualizar Edição</strong> no topo sem perder seu progresso ou XP.</li>
+        </ol>
+      </div>
+      <div class="box" style="background:var(--bg-subtle); border:1px solid var(--border-editorial); margin:12px 0;">
+        <div style="font-size:0.84rem; margin-bottom:8px;"><strong>Código da Turma:</strong> <span class="mono" id="displayPass">BIOQ2026</span></div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button type="button" class="btn" id="btnCopyPass" style="background:#24201b; color:#fbf6eb;">📋 Copiar Link + Senha</button>
+          <button type="button" class="btn" id="btnCopyWpp" style="background:#1b5e4b; color:#fbf6eb;">💬 Convite p/ WhatsApp</button>
+        </div>
+        <div id="copyFeedback" style="font-size:0.81rem; font-weight:600; color:var(--emerald); margin-top:8px; min-height:18px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MASTHEAD -->
+  <header class="masthead">
+    <div class="masthead-meta">
+      <span><span class="ed-badge">Ed. 1.0</span> • Bioquímica I — Prova Final</span>
+      <span>Base: Profa. Q.F. Débora Michelle Jurowski</span>
+      <span>Ordem Reversa: Maior Peso Primeiro</span>
+    </div>
+    <h1>A GAZETA DA BIOQUÍMICA</h1>
+    <p class="masthead-sub">Termos oficiais e enunciados em Espanhol de prova • Explicações, pegadinhas e mini-jogos em Português claro</p>
+    <span class="scope-pill">ESCOPO EXCLUSIVO DA FINAL: CARBOHIDRATOS • LÍPIDOS • VITAMINAS • ENZIMAS • PROTEÍNAS &amp; AA • BIOELEMENTOS</span>
+  </header>
+
+  <!-- NAVEGAÇÃO STICKY -->
+  <nav class="sticky-nav" aria-label="Navegação principal">
+    <div class="nav-inner">
+      <div class="nav-row">
+        <div class="nav-links">
+          <a href="#mod-carbo">🍞 Carbohidratos</a>
+          <a href="#mod-lipidos">🧈 Lípidos</a>
+          <a href="#mod-vitaminas">💊 Vitaminas</a>
+          <a href="#mod-enzimas">⚙️ Enzimas</a>
+          <a href="#mod-proteinas">🧬 Proteínas &amp; AA</a>
+          <a href="#mod-bioelementos">⚛️ Bioelementos</a>
+          <a href="#arena-jogos" style="color:var(--terracotta); font-weight:700;">🎮 Arena de Mini-Jogos</a>
+          <a href="#simulado-quiz" style="color:var(--emerald); font-weight:700;">📝 Simulado 40Q &amp; Quiz</a>
+        </div>
+
+        <div class="nav-controls">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="searchInput" placeholder="Buscar (anfipático, TPP, COX)..." />
+            <span id="searchCount" class="search-count"></span>
+          </div>
+          <button type="button" class="btn" id="btnRefreshEdition">🔄 Atualizar Edição</button>
+          <button type="button" class="btn" id="btnThemeToggle">🌙 Modo Noturno</button>
+          <button type="button" class="btn btn-peg" id="btnPegMode">⭐ Pegadinhas</button>
+          <button type="button" class="btn" id="btnOpenShare">📲 App</button>
+          <button type="button" class="btn" id="btnLockApp" title="Bloquear">🔒</button>
+          <button type="button" class="btn" id="btnPrintPdf">🖨️ PDF</button>
+        </div>
+      </div>
+
+      <div class="progress-bar-wrap">
+        <span>Progresso de Estudo: <strong id="progressText">0/6 módulos</strong></span>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <span class="mono" id="navXpBadge" style="color:var(--amber);">⭐ 0 XP</span>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container" id="mainContent">
+
+    <!-- ======================================================================
+         MÓDULO 1: CARBOHIDRATOS (GLÚCIDOS) [🔥 PESO MÁXIMO]
+         ====================================================================== -->
+    <section id="mod-carbo" class="module-section">
+      <div class="module-header">
+        <div>
+          <span class="module-kicker">Módulo 1 • Estudo de Trás para Frente</span>
+          <h2>🍞 <span class="es">Carbohidratos (Glúcidos)</span></h2>
+        </div>
+        <span class="weight-pill">🔥 PESO MÁXIMO NA FINAL</span>
+      </div>
+
+      <article class="card">
+        <div class="card-top">
+          <div>
+            <span class="card-badge">COMPOSTO TERNÁRIO (C, H, O)</span>
+            <h3 class="card-title" style="margin:0;">Definição, Funções e os 3 Critérios de Classificação</h3>
+          </div>
+          <label class="mastered-label"><input type="checkbox" class="mod-check" data-mod="carbo" /> Módulo dominado</label>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <h3>Conceito e Hierarquia Energética</h3>
+            <p>Composto ternário formado por <strong>C, H e O</strong>. Sinônimos oficiais: <span class="es">glúcidos, glícidos, hidratos de carbono, sacáridos, azúcares, osas</span>.</p>
+            <div class="box box-peg">
+              <div class="box-peg-title">⚠️ PEGADINHA CLÁSSICA — Hierarquia &amp; Nomenclatura</div>
+              <ul style="margin-bottom:0;">
+                <li><strong>NUNCA</strong> confunda <span class="es">hidratos de carbono</span> com <em>hidrocarburos</em>!</li>
+                <li><strong>Ordem de fonte de energia:</strong> <strong>1º Carbohidratos</strong> (<span class="mono">4 kcal/g</span> — principal!) → <strong>2º Lípidos</strong> → <strong>3º Proteínas</strong> (última opção, só em inanição). <strong>Vitaminas NÃO fornecem energia!</strong></li>
+                <li><strong>Triosa ≠ Trisacárido:</strong> <span class="es">Triosa</span> tem <strong>3 carbonos</strong>; <span class="es">Trisacárido</span> tem <strong>3 açúcares</strong>. O mesmo vale para <span class="es">Hexosa</span> (6 C) ≠ <span class="es">Hexasacárido</span> (6 açúcares)!</li>
+              </ul>
+            </div>
+            <h3>Funções Principais</h3>
+            <ul>
+              <li><strong><span class="es">Fuente principal de energía</span>:</strong> combustível primário do cérebro/SNC (<span class="es">glucosa</span>) e contração muscular.</li>
+              <li><strong>Biossíntese e moléculas complexas:</strong> participa da formação de ácidos graxos, aminoácidos, <span class="es">glucolípidos</span>, ácidos nucleicos (pentoses: <span class="es">ribosa</span> no ARN <span class="mono">C₅H₁₀O₅</span> e <span class="es">desoxirribosa</span> no ADN <span class="mono">C₅H₁₀O₄</span>) e <span class="es">peptidoglicanos</span> (diferencia bactérias Gram+ de Gram−).</li>
+              <li><strong><span class="es">Aporte de fibra en la dieta</span>:</strong> <span class="es">celulosa, agar, lignina</span> não são digeridas, dão volume às fezes e previnem hemorroidas, obesidade, diabetes e doenças cardiovasculares.</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3>Os 3 Critérios de Classificação</h3>
+            <ol>
+              <li><strong><span class="es">Número de unidades de azúcares</span>:</strong>
+                <ul>
+                  <li><strong><span class="es">Monosacáridos</span></strong> (1 açúcar, 3 a 7 C, <span class="mono">CₙH₂ₙOₙ</span>, solúveis, doces, <strong>NÃO sofrem hidrólise</strong>): <span class="es">Glucosa</span> (mais abundante no sangue), <span class="es">Galactosa</span> (na lactose, essencial para células cerebrais), <span class="es">Fructosa</span> (açúcar da fruta, o mais doce).</li>
+                  <li><strong><span class="es">Disacáridos</span></strong> (2 monossacarídeos unidos por <span class="es">enlace glucosídico</span>, solúveis, doces, sofrem hidrólise): <span class="es">Sacarosa, Lactosa, Maltosa</span>.</li>
+                  <li><strong><span class="es">Oligosacáridos</span></strong> (3 a 10 monossacarídeos).</li>
+                  <li><strong><span class="es">Polisacáridos</span></strong> (&gt;10, dezenas/centenas por reações de desidratação; <strong>INSOLÚVEIS em água</strong>, NÃO doces, sofrem hidrólise). Por função: <strong>Reserva</strong> (<span class="es">Glucógeno</span> em animais/fígado e músculo — evita problema osmótico da glicose livre; <span class="es">Almidón</span> em vegetais) vs. <strong>Estructural</strong> (<span class="es">Celulosa</span> em vegetais; <span class="es">Quitina</span> em insetos). Por composição: <span class="es">Homopolisacáridos</span> (iguais) vs. <span class="es">Heteropolisacáridos</span> (diferentes).</li>
+                </ul>
+              </li>
+              <li><strong><span class="es">Posición del grupo carbonilo</span> (só monossacarídeos):</strong> extremidade = <strong><span class="es">Aldosa</span></strong> (Glucosa, Galactosa); carbono secundário = <strong><span class="es">Cetosa</span></strong> (Fructosa). <em>Pegadinha: a classificação é aldosa/cetosa, NÃO aldeído/cetona!</em></li>
+              <li><strong><span class="es">Número de átomos de carbono</span> (só monossacarídeos):</strong> <span class="es">Triosa</span> (3C), <span class="es">Tetrosa</span> (4C), <span class="es">Pentosa</span> (5C), <span class="es">Hexosa</span> (6C), <span class="es">Heptosa</span> (7C).</li>
+            </ol>
+            <p style="font-size:0.86rem;"><strong>Propriedades Físicas (não alteram identidade):</strong> solúveis em água por pontes de H dos grupos <span class="mono">-OH</span> (EXCETO polisacáridos), cristalinos, alto ponto de fusão, mais simples = mais doce (<span class="mono">Galactosa &gt; Maltosa &gt; Celulosa</span>), isomeria D/L. <strong>Químicas (alteram identidade):</strong> produzem energia (glicólise → ATP), formam polímeros.</p>
+          </div>
+        </div>
+
+        <!-- WIDGETS INLINE MÓDULO 1 -->
+        <div class="grid-2" style="margin-top:8px;">
+          <div class="widget-box">
+            <div class="widget-title"><span>🧪 Widget 1A — Construtor de Disacáridos</span><span class="mono">Enlace Glucosídico</span></div>
+            <p style="font-size:0.83rem; margin-bottom:8px;">Combine <strong>Glucosa +</strong> outro monossacarídeo:</p>
+            <div class="pill-row" id="disacBtns">
+              <button type="button" class="pill-btn active" data-disac="sacarosa">+ Fructosa</button>
+              <button type="button" class="pill-btn" data-disac="lactosa">+ Galactosa</button>
+              <button type="button" class="pill-btn" data-disac="maltosa">+ Glucosa</button>
+            </div>
+            <div class="widget-out" id="disacOut"></div>
+          </div>
+
+          <div class="widget-box">
+            <div class="widget-title"><span>🔬 Widget 1B — Raio-X Aldosa vs. Cetosa &amp; Nº de Carbonos</span></div>
+            <div class="pill-row" id="monoBtns">
+              <button type="button" class="pill-btn active" data-mono="triosa">Triosa (3C)</button>
+              <button type="button" class="pill-btn" data-mono="tetrosa">Tetrosa (4C)</button>
+              <button type="button" class="pill-btn" data-mono="ribosa">Ribosa (5C)</button>
+              <button type="button" class="pill-btn" data-mono="glucosa">Glucosa (6C)</button>
+              <button type="button" class="pill-btn" data-mono="fructosa">Fructosa (6C)</button>
+            </div>
+            <div class="widget-out" id="monoOut"></div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ======================================================================
+         MÓDULO 2: LÍPIDOS (PARTE 1 E PARTE 2) [🔥 PESO MÁXIMO]
+         ====================================================================== -->
+    <section id="mod-lipidos" class="module-section">
+      <div class="module-header">
+        <div>
+          <span class="module-kicker">Módulo 2 • Parte 1 &amp; Parte 2</span>
+          <h2>🧈 <span class="es">Lípidos, Digestión, Ácidos Biliares y Lipoproteínas</span></h2>
+        </div>
+        <span class="weight-pill">🔥 PESO MÁXIMO NA FINAL</span>
+      </div>
+
+      <article class="card">
+        <div class="card-top">
+          <div>
+            <span class="card-badge">SAPONIFICABLES vs. INSAPONIFICABLES</span>
+            <h3 class="card-title" style="margin:0;">Características Comuns, Classificação Completa e Parte 2</h3>
+          </div>
+          <label class="mastered-label"><input type="checkbox" class="mod-check" data-mod="lipidos" /> Módulo dominado</label>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <h3>2 Características Comuns &amp; Ácidos Graxos</h3>
+            <ul>
+              <li><strong>1) <span class="es">Hidrofóbicos</span>:</strong> insolúveis em água e solúveis em solventes apolares orgânicos (éter, clorofórmio, benzina, álcool).</li>
+              <li><strong>2) Biossintetizados a partir de <span class="es">Acetil-CoA</span></strong> (proveniente do Ciclo de Krebs).</li>
+              <li><strong><span class="es">Triglicéridos (TAG / Triacilglicerol / Grasas)</span>:</strong> formados por <strong><span class="es">reacción de esterificación</span></strong> = <strong>1 glicerol + 3 ácidos grasos</strong>.</li>
+              <li><strong><span class="es">Ácidos grasos</span></strong> (cadeia longa, nº par de C, grupo carboxilo na ponta): <strong><span class="es">Saturados</span></strong> (só ligações simples, <strong>sólidos</strong> à temp. ambiente) vs. <strong><span class="es">Insaturados</span></strong> (ligações duplas, <strong>líquidos</strong>; <em>Cis</em> = gera dobramento/plegamento, <em>Trans</em> = reto).</li>
+            </ul>
+
+            <div class="box box-peg">
+              <div class="box-peg-title">⚠️ PEGADINHA DE OURO — Anfipáticos vs. Anfóteras</div>
+              <p style="margin-bottom:0;">Lípidos (fosfolípidos e glucolípidos) são <strong><span class="es">ANFIPÁTICOS</span></strong> (possuem cabeça polar hidrófila + cauda apolar hidrófoba). <strong>Proteínas</strong> são <strong><span class="es">ANFÓTERAS</span></strong> (atuam como ácido ou base)! Não troque na prova!</p>
+            </div>
+          </div>
+
+          <div>
+            <h3>Classificação Completa dos Lípidos</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Grupo</th><th>Subtipo</th><th>Composição e Exemplos</th></tr></thead>
+                <tbody>
+                  <tr><td><strong><span class="es">Saponificables</span></strong><br/><em>(contêm AG)</em></td><td><strong><span class="es">Simples</span></strong></td><td>Só C, H, O: <strong><span class="es">Grasas/Triglicéridos</span></strong> (isolamento térmico/reserva) e <strong><span class="es">Ceras</span></strong> (impermeabilizantes).</td></tr>
+                  <tr><td><strong><span class="es">Saponificables</span></strong><br/><em>(contêm AG)</em></td><td><strong><span class="es">Complejos</span></strong></td><td>C, H, O + outro elemento/biomolécula: <strong><span class="es">Fosfolípidos</span></strong> (+P, membranas), <strong><span class="es">Sulfolípidos</span></strong> (+S), <strong><span class="es">Aminolípidos</span></strong> (+N), <strong><span class="es">Glucolípidos</span></strong> (+carboidrato na cabeça polar: <em>Cerebrósidos [galacto/gluco], Globósidos, Gangliósidos [SNC]</em>).</td></tr>
+                  <tr><td><strong><span class="es">Insaponificables</span></strong><br/><em>(NÃO têm AG)</em></td><td><strong><span class="es">Terpenos, Eicosanoides, Esteroides</span></strong></td><td><strong>Terpenos:</strong> unidade <span class="es">isopreno</span> (5C). <strong>Eicosanoides:</strong> 20C (<span class="es">ác. araquidónico</span>). <strong>Esteroides:</strong> 4 anéis fundidos = <strong><span class="es">Ciclopentanoperhidrofenantreno</span></strong> (Colesterol, Ác. biliares [ác. cólico 50%], Hormonas sexuais, Glucósidos cardíacos, Saponinas).</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- WIDGETS INLINE MÓDULO 2 -->
+        <div class="grid-2">
+          <div class="widget-box">
+            <div class="widget-title"><span>🧭 Widget 2A — Explorador de Terpenos (Regra da Metade)</span></div>
+            <div class="pill-row" id="terpBtns">
+              <button type="button" class="pill-btn active" data-terp="2">2 Isoprenos</button>
+              <button type="button" class="pill-btn" data-terp="3">3 Isoprenos</button>
+              <button type="button" class="pill-btn" data-terp="4">4 Isoprenos</button>
+              <button type="button" class="pill-btn" data-terp="6">6 Isoprenos</button>
+              <button type="button" class="pill-btn" data-terp="8">8 Isoprenos</button>
+              <button type="button" class="pill-btn" data-terp="n">n Isoprenos</button>
+            </div>
+            <div class="widget-out" id="terpOut"></div>
+          </div>
+
+          <div class="widget-box">
+            <div class="widget-title"><span>⚡ Widget 2B — Eicosanoides (Critério: Enzima de Síntese)</span></div>
+            <div class="pill-row" id="eicoBtns">
+              <button type="button" class="pill-btn active" data-eico="cox">Ciclooxigenasa (COX)</button>
+              <button type="button" class="pill-btn" data-eico="lox">Lipoxigenasa (LOX)</button>
+            </div>
+            <div class="widget-out" id="eicoOut"></div>
+          </div>
+        </div>
+
+        <!-- PARTE 2: DIGESTÃO, ÁCIDOS BILIARES E LIPOPROTEÍNAS -->
+        <div class="widget-box" style="border-top-color:var(--terracotta);">
+          <div class="widget-title" style="color:var(--terracotta);"><span>🚗 Widget 2C — Parte 2: Digestão, Ácidos Biliares &amp; "Uber das Lipoproteínas"</span></div>
+          <div class="grid-2">
+            <div>
+              <p style="font-size:0.83rem; font-weight:700; margin-bottom:6px;">Selecione uma Lipoproteína:</p>
+              <div class="pill-row" id="lipoBtns">
+                <button type="button" class="pill-btn active" data-lipo="quilo">Quilomicrones</button>
+                <button type="button" class="pill-btn" data-lipo="vldl">VLDL</button>
+                <button type="button" class="pill-btn" data-lipo="ldl">LDL</button>
+                <button type="button" class="pill-btn" data-lipo="hdl">HDL</button>
+              </div>
+              <div class="widget-out" id="lipoOut"></div>
+            </div>
+            <div>
+              <p style="font-size:0.83rem; font-weight:700; margin-bottom:6px;">4 Enzimas Digestivas (Atenção ao Órgão!):</p>
+              <div class="pill-row" id="digBtns">
+                <button type="button" class="pill-btn active" data-dig="lipasa">Lipasa Panc.</button>
+                <button type="button" class="pill-btn" data-dig="isomerasa">Isomerasa ⚠️</button>
+                <button type="button" class="pill-btn" data-dig="colest">Colesterolasa</button>
+                <button type="button" class="pill-btn" data-dig="fosfo">Fosfolipasa A2</button>
+              </div>
+              <div class="widget-out" id="digOut"></div>
+            </div>
+          </div>
+          <div class="box box-peg" style="margin-bottom:0; margin-top:12px;">
+            <div class="box-peg-title">⚠️ 4 Funções dos Ácidos Biliares (Pegadinhas Diretas)</div>
+            <p style="margin-bottom:0;"><strong>1)</strong> Incrementam a ação da <strong><span class="es">lipasa pancreática</span></strong> (<em>NÃO amilasa!</em>); <strong>2)</strong> Reduzem tensão superficial e aumentam a <strong><span class="es">emulsificación</span></strong>; <strong>3)</strong> Favorecem absorção das vitaminas <strong>lipossolúveis (A, D, E, K)</strong> (<em>se a prova colocar tiamina/B1 ou C = FALSO!</em>); <strong>4)</strong> Ação <strong><span class="es">colerética</span></strong> (estimulam produção de bile).</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ======================================================================
+         MÓDULO 3: TODAS AS VITAMINAS [🔥 PESO MÁXIMO]
+         ====================================================================== -->
+    <section id="mod-vitaminas" class="module-section">
+      <div class="module-header">
+        <div>
+          <span class="module-kicker">Módulo 3 • Nomes Químicos, Coenzimas e Patologias</span>
+          <h2>💊 <span class="es">Todas las Vitaminas (Liposolubles e Hidrosolubles)</span></h2>
+        </div>
+        <span class="weight-pill">🔥 PESO MÁXIMO NA FINAL</span>
+      </div>
+
+      <article class="card">
+        <div class="card-top">
+          <div>
+            <span class="card-badge">COENZIMAS • NÃO FORNECEM ENERGIA</span>
+            <h3 class="card-title" style="margin:0;">Conceitos Gerais &amp; Painel Interativo das 11 Vitaminas</h3>
+          </div>
+          <label class="mastered-label"><input type="checkbox" class="mod-check" data-mod="vitaminas" /> Módulo dominado</label>
+        </div>
+
+        <p><strong>Conceito:</strong> compostos orgânicos necessários em <strong>pequenas quantidades</strong> (mg/µg). <strong>NÃO são fonte de energia</strong> — atuam como <strong><span class="es">coenzimas</span></strong> na transformação de energia. Diferem entre si por <strong><span class="es">composición química y función</span></strong>. <strong>Classificação única (solubilidade):</strong> <span class="es">Liposolubles</span> (A, D, E, K) e <span class="es">Hidrosolubles</span> (Complexo B + C). <strong>EXCEÇÃO DE OURO:</strong> a <strong>Vitamina B12</strong> é a única hidrossolúvel armazenada por 2–5 anos no fígado!</p>
+
+        <div class="widget-box">
+          <div class="widget-title"><span>💊 Painel Clínico-Químico das 11 Vitaminas</span><span>Clique para abrir a ficha completa</span></div>
+          <div style="font-size:0.77rem; font-weight:700; color:var(--amber); margin-bottom:4px;">LIPOSSOLÚVEIS (A, D, E, K — precisam de lipídios):</div>
+          <div class="vit-btn-group" id="vitLipoBtns"></div>
+          <div style="font-size:0.77rem; font-weight:700; color:var(--navy); margin-bottom:4px;">HIDROSSOLÚVEIS (Complexo B + C):</div>
+          <div class="vit-btn-group" id="vitHidroBtns"></div>
+          <div class="widget-out" id="vitOut"></div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Vitamina</th><th><span class="es">Nombre Químico</span></th><th><span class="es">Forma Activa / Coenzima</span></th><th>Deficiência Clássica</th></tr>
+            </thead>
+            <tbody id="vitSummaryBody"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- ======================================================================
+         MÓDULO 4: ENZIMAS (PARTE 1 E PARTE 2)
+         ====================================================================== -->
+    <section id="mod-enzimas" class="module-section">
+      <div class="module-header">
+        <div>
+          <span class="module-kicker">Módulo 4 • Catálise, Modelos, 6 Classes e Inibição</span>
+          <h2>⚙️ <span class="es">Enzimas y Metabolismo Celular</span></h2>
+        </div>
+        <span class="mono">Parte 1 e Parte 2</span>
+      </div>
+
+      <article class="card">
+        <div class="card-top">
+          <div>
+            <span class="card-badge">BIOCATALIZADORES • PROTEÍNAS GLOBULARES</span>
+            <h3 class="card-title" style="margin:0;">Conceitos, Equação Enzimática, Modelos, Classes e Fatores</h3>
+          </div>
+          <label class="mastered-label"><input type="checkbox" class="mod-check" data-mod="enzimas" /> Módulo dominado</label>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <h3>Metabolismo, Sítio Ativo e Equação</h3>
+            <ul>
+              <li><strong><span class="es">Anabolismo</span>:</strong> síntese de moléculas maiores (consome energia = <strong><span class="es">endotérmico</span></strong>). <strong><span class="es">Catabolismo</span>:</strong> quebra/degradação (libera energia = <strong><span class="es">exotérmico / exergónico</span></strong>).</li>
+              <li><strong>Conceito:</strong> maioria são <strong>proteínas globulares</strong> que aceleram reações <strong>diminuindo a <span class="es">Energía de Activación (Ea)</span></strong>, sem serem consumidas. <em>Toda enzima é uma proteína, mas nem toda proteína é uma enzima.</em></li>
+              <li><strong><span class="es">Sitio / Centro Activo</span> (4 características):</strong> menor volume da enzima, formato de cavidade/hendidura, especificidade dada pelos aminoácidos e <strong>número variável</strong> (não é constante!).</li>
+              <li><strong>Ativadores:</strong> <span class="es">Apoenzima</span> (inativa) + <span class="es">Cofactor</span> (<strong>inorgânico</strong>: Mg, Fe, Cu) ou <span class="es">Coenzima</span> (<strong>orgânica</strong>: vitaminas) = <strong><span class="es">Holoenzima</span></strong> (ativa).</li>
+            </ul>
+            <div class="formula-box">E + S → ES (temporal) → E + P</div>
+          </div>
+
+          <div>
+            <h3>Enzimas Clínicas (Diagnóstico)</h3>
+            <ul>
+              <li><strong><span class="es">TGO / TGP (Transaminasas)</span>:</strong> fígado, coração, músculo; elevam-se em hepatite, esteatose, alcoolismo, IAM. São apoenzimas ativadas pela <strong>Vitamina B6 (PLP)</strong> — déficit de B6 reduz seus níveis!</li>
+              <li><strong><span class="es">Fosfatasa Alcalina (FA)</span>:</strong> fígado e ossos; elevação é <strong>fisiologicamente NORMAL na infância (crescimento) e na gravidez</strong>.</li>
+              <li><strong><span class="es">GGT (Gamma-glutamil transpeptidasa)</span>:</strong> fígado; forte marcador de alcoolismo e cirrose.</li>
+            </ul>
+            <div class="box box-peg">
+              <div class="box-peg-title">⚠️ PEGADINHA — Saturação Enzimática</div>
+              <p style="margin-bottom:0;">Ocorre quando não há mais enzimas livres e a velocidade fica <strong>constante</strong> — nesse ponto, a velocidade de formação de <span class="mono">ES</span> é <strong>igual</strong> à velocidade de separação de <span class="mono">E + P</span>.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- WIDGET 4A: ENCAIXE & ENERGIA DE ATIVAÇÃO -->
+        <div class="widget-box">
+          <div class="widget-title"><span>🔐 Widget 4A — Simulador de Encaixe, Metabolismo &amp; Energia de Ativação</span></div>
+          <div class="pill-row" id="enzModelBtns">
+            <button type="button" class="pill-btn active" data-em="fischer">🔑 Llave-Cerradura (Fischer)</button>
+            <button type="button" class="pill-btn" data-em="koshland">🧤 Encaje Inducido (Koshland)</button>
+            <button type="button" class="pill-btn" data-em="anab">➕ Anabolismo vs. Catabolismo</button>
+            <button type="button" class="pill-btn" data-em="ea">📉 Curva de Energia de Ativação</button>
+          </div>
+          <div class="widget-out" id="enzModelOut"></div>
+        </div>
+
+        <!-- WIDGET 4B: 6 CLASSES, INIBIÇÃO E SLIDER DE TEMPERATURA -->
+        <div class="widget-box" style="border-top-color:var(--amber);">
+          <div class="widget-title" style="color:var(--amber);"><span>🎛️ Widget 4B — Bancada das 6 Classes, Inibição &amp; Termômetro Enzimático</span></div>
+          <div class="grid-2">
+            <div>
+              <p style="font-size:0.82rem; font-weight:700; margin-bottom:6px;">6 Classes (Critério: Tipo de Reação):</p>
+              <div class="pill-row" id="enzClassBtns"></div>
+              <div class="widget-out" id="enzClassOut" style="margin-bottom:12px;"></div>
+
+              <p style="font-size:0.82rem; font-weight:700; margin-bottom:6px;">Regulação / Inibição Enzimática:</p>
+              <div class="pill-row" id="enzInibBtns">
+                <button type="button" class="pill-btn active" data-inib="comp">Rev. Competitiva</button>
+                <button type="button" class="pill-btn" data-inib="acomp">Rev. Acompetitiva (ESI)</button>
+                <button type="button" class="pill-btn" data-inib="irrev">Irreversível (AAS)</button>
+                <button type="button" class="pill-btn" data-inib="alost">Alostérica</button>
+              </div>
+              <div class="widget-out" id="enzInibOut"></div>
+            </div>
+
+            <div>
+              <p style="font-size:0.82rem; font-weight:700; margin-bottom:6px;">🌡️ Termômetro Enzimático Interativo: <span class="mono" id="tempVal">37 °C</span></p>
+              <input type="range" id="tempSlider" min="0" max="80" value="37" style="width:100%; accent-color:var(--terracotta); margin-bottom:10px;" />
+              <div class="widget-out" id="tempOut" style="margin-bottom:12px;"></div>
+
+              <p style="font-size:0.82rem; font-weight:700; margin-bottom:6px;">📊 Concentração de Substrato [S]: <span class="mono" id="subVal">50%</span></p>
+              <input type="range" id="subSlider" min="10" max="100" value="50" style="width:100%; accent-color:var(--emerald); margin-bottom:10px;" />
+              <div class="widget-out" id="subOut"></div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ======================================================================
+         MÓDULO 5: PROTEÍNAS E AMINOÁCIDOS
+         ====================================================================== -->
+    <section id="mod-proteinas" class="module-section">
+      <div class="module-header">
+        <div>
+          <span class="module-kicker">Módulo 5 • Estrutura, Propriedades, Cadeia R e Patologias</span>
+          <h2>🧬 <span class="es">Proteínas y Aminoácidos</span></h2>
+        </div>
+        <span class="mono">Condensação • 4 Níveis • 7 Grupos R</span>
+      </div>
+
+      <article class="card">
+        <div class="card-top">
+          <div>
+            <span class="card-badge">~16% NITROGÊNIO • ENLACE PEPTÍDICO</span>
+            <h3 class="card-title" style="margin:0;">Formação, Propriedades, Classificações e Aminoácidos</h3>
+          </div>
+          <label class="mastered-label"><input type="checkbox" class="mod-check" data-mod="proteinas" /> Módulo dominado</label>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <h3>Proteínas — Formação &amp; Propriedades</h3>
+            <ul>
+              <li><strong>Formação:</strong> <span class="es">reacciones de condensación</span> unindo <strong><span class="es">grupo carboxilo (-COOH)</span></strong> de um AA ao <strong><span class="es">grupo amino (-NH₂)</span></strong> do próximo (<em>sempre nessa ordem!</em>), liberando <strong>1 <span class="mono">H₂O</span></strong> e formando o <strong><span class="es">enlace peptídico</span></strong>.</li>
+              <li><strong>Proteína vs. Péptido:</strong> proteína ≥ <strong>50 aminoácidos</strong>; &lt;50 = péptido (ex.: <span class="es">glutatión</span> = tripéptido antioxidante nos eritrócitos).</li>
+              <li><strong>4 Propriedades:</strong> <strong>Solubilidade</strong> (perdida na desnaturação!), <strong>Capacidad electrolítica</strong> (eletroforese), <strong>Especificidad</strong> (nasce na 1ª), <strong>Efecto tampón / Amortiguador de pH</strong> (por serem <strong><span class="es">ANFÓTERAS</span></strong>: atuam como ácido ou base).</li>
+              <li><strong>Classificação por Forma:</strong> <span class="es">Fibrosas</span> (insolúveis: queratina, colágeno), <span class="es">Globulares</span> (solúveis: parte hidrófoba para <strong>dentro</strong> e hidrófila para <strong>fora</strong>; enzimas, albumina, hemoglobina), <span class="es">Mistas</span>. <strong>Por Composição:</strong> <span class="es">Simples</span> (hidrólise só dá AA) vs. <span class="es">Conjugadas / Heteroproteínas</span> (AA + grupo não proteico, ex.: ferro na hemoglobina).</li>
+              <li><strong>Proteínas frequentes:</strong> <span class="es">Albúmina</span> (solúvel, coagula ao aquecer), <span class="es">Globulina</span> (insolúvel em água, solúvel em soluções iônicas), <span class="es">Queratina</span> (pelos, unhas, plumas), <span class="es">Elastina</span> (artérias/tendões), <span class="es">Colágeno</span> (pele/ossos/cartilagens).</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3>Aminoácidos — Estrutura e Propriedades Físicas</h3>
+            <ul>
+              <li><strong>Estrutura:</strong> <span class="es">Carbono alfa (quiral)</span> unido a 4 grupos diferentes (<span class="mono">-NH₂</span>, <span class="mono">-COOH</span>, <span class="mono">-H</span> e <strong><span class="es">cadena lateral / grupo R</span></strong> — é o grupo R que diferencia um AA do outro!).</li>
+              <li><strong>Atividade óptica:</strong> TODOS os AA desviam a luz polarizada, <strong>EXCETO a <span class="es">Glicina</span></strong> (seu R é outro H, logo não tem carbono quiral!).</li>
+              <li><strong>Essenciais vs. Não Essenciais:</strong> essenciais o corpo <strong>não produz</strong> (vêm da dieta); não essenciais o corpo produz.</li>
+              <li><strong>Propriedades físicas:</strong> sólidos cristalinos, <strong>alto ponto de fusão</strong> (&gt;200–300 °C), solúveis em água e em soluções ácidas/básicas <strong>diluídas</strong>, <strong>insolúveis em éter</strong>.</li>
+            </ul>
+            <div class="box box-peg">
+              <div class="box-peg-title">⚠️ PEGADINHA — Determina vs. Ativa</div>
+              <p style="margin-bottom:0;"><strong>Estrutura Primária</strong> = <strong>DETERMINA</strong> a especificidade (função). <strong>Estrutura Terciária</strong> = <strong>ATIVA</strong> a especificidade e define a forma 3D!</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- WIDGETS INLINE MÓDULO 5 -->
+        <div class="grid-2">
+          <div class="widget-box">
+            <div class="widget-title"><span>🏗️ Widget 5A — Torre das 4 Estruturas + Desnaturalização</span></div>
+            <div class="pill-row" id="protStructBtns">
+              <button type="button" class="pill-btn active" data-ps="1">1ª Primária</button>
+              <button type="button" class="pill-btn" data-ps="2">2ª Secundária</button>
+              <button type="button" class="pill-btn" data-ps="3">3ª Terciária</button>
+              <button type="button" class="pill-btn" data-ps="4">4ª Quaternária</button>
+              <button type="button" class="pill-btn" data-ps="desnat" style="border-color:var(--terracotta); color:var(--terracotta);">🔥 Desnaturalizar!</button>
+            </div>
+            <div class="widget-out" id="protStructOut"></div>
+          </div>
+
+          <div class="widget-box">
+            <div class="widget-title"><span>🔍 Widget 5B — Scanner da Cadeia Lateral R (7 Grupos)</span></div>
+            <div class="pill-row" id="aaRBtns"></div>
+            <div class="widget-out" id="aaROut"></div>
+          </div>
+        </div>
+
+        <div class="widget-box" style="border-top-color:var(--terracotta);">
+          <div class="widget-title" style="color:var(--terracotta);"><span>🩺 Widget 5C — Comparador Clínico: Deficiência Proteica</span></div>
+          <div class="pill-row" id="patBtns">
+            <button type="button" class="pill-btn active" data-pat="marasmo">Marasmo</button>
+            <button type="button" class="pill-btn" data-pat="kwash">Kwashiorkor</button>
+            <button type="button" class="pill-btn" data-pat="caquexia">Caquexia</button>
+          </div>
+          <div class="widget-out" id="patOut"></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ======================================================================
+         MÓDULO 6: BIOELEMENTOS
+         ====================================================================== -->
+    <section id="mod-bioelementos" class="module-section">
+      <div class="module-header">
+        <div>
+          <span class="module-kicker">Módulo 6 • Níveis de Wang (1992), Classificações e Deficiências</span>
+          <h2>⚛️ <span class="es">Bioelementos (Elementos Biogenésicos)</span></h2>
+        </div>
+        <span class="mono">CHONPS • Sem Terciário!</span>
+      </div>
+
+      <article class="card">
+        <div class="card-top">
+          <div>
+            <span class="card-badge">CLASSIFICAÇÃO GERAL vs. PORCENTAGEM</span>
+            <h3 class="card-title" style="margin:0;">Níveis de Organização, Classificações e Quadro de Deficiências</h3>
+          </div>
+          <label class="mastered-label"><input type="checkbox" class="mod-check" data-mod="bioelementos" /> Módulo dominado</label>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <h3>As 2 Classificações (Atenção ao Enunciado!)</h3>
+            <ul>
+              <li><strong>Se pedir apenas <span class="es">Clasificación</span>:</strong> <strong><span class="es">Primarios</span></strong> (96%: <strong>C, H, O, N, P, S</strong>), <strong><span class="es">Secundarios</span></strong> (3,9%: Ca, Na, K, Cl, Mg) e <strong><span class="es">Oligoelementos</span></strong> (0,1%: Fe, Cu, Zn, I, F, B, Si). <strong>NÃO EXISTE TERCIÁRIO!</strong></li>
+              <li><strong>Se pedir <span class="es">de acuerdo a la cantidad / porcentaje</span>:</strong> <strong><span class="es">Mayoritarios</span></strong> (&gt;0,1%), <strong><span class="es">Trazas</span></strong> (0,1% a 0,0001%) e <strong><span class="es">Ultratazas</span></strong> (&lt;0,0001%).</li>
+            </ul>
+
+            <div class="widget-box">
+              <div class="widget-title"><span>📶 Widget 6B — Verificador da Ordem de Wang (1992)</span></div>
+              <p style="font-size:0.83rem; margin-bottom:8px;">Clique nos 5 níveis na <strong>ordem crescente correta</strong> (do menor ao mais complexo):</p>
+              <div class="pill-row" id="wangBtns"></div>
+              <div class="widget-out" id="wangOut">Clique no 1º nível para começar...</div>
+            </div>
+          </div>
+
+          <div>
+            <div class="widget-box" style="margin-top:0;">
+              <div class="widget-title"><span>⚛️ Widget 6A — Painel Interativo de Bioelementos</span></div>
+              <div class="pill-row" id="bioFilterBtns">
+                <button type="button" class="pill-btn active" data-bf="all">Todos</button>
+                <button type="button" class="pill-btn" data-bf="primario">Primarios (CHONPS)</button>
+                <button type="button" class="pill-btn" data-bf="secundario">Secundarios</button>
+                <button type="button" class="pill-btn" data-bf="oligo">Oligoelementos</button>
+              </div>
+              <div class="pill-row" id="bioElemBtns"></div>
+              <div class="widget-out" id="bioElemOut"></div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ======================================================================
+         MÓDULO 7: ARENA DE MINI-JOGOS BIOQUÍMICOS (5 JOGOS COMPLETOS)
+         ====================================================================== -->
+    <section id="arena-jogos" class="module-section">
+      <div class="module-header">
+        <div>
+          <span class="module-kicker">Treino Gamificado • Placar Global de XP Salvo</span>
+          <h2>🎮 Arena de Mini-Jogos Bioquímicos</h2>
+        </div>
+        <span class="mono">5 Jogos Interativos</span>
+      </div>
+
+      <div class="xp-banner">
+        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+          <span class="stat-pill xp" id="arenaXpPill">⭐ 0 XP Total</span>
+          <span class="stat-pill ok" id="arenaStreakPill">🔥 Combo: 0</span>
+          <span class="stat-pill" id="arenaBestPill">🏆 Recorde Combo: 0</span>
+        </div>
+        <button type="button" class="btn" id="btnResetXp">🗑️ Zerar XP</button>
+      </div>
+
+      <div class="tabs-shell">
+        <div class="tabs-bar" role="tablist">
+          <button type="button" class="tab-btn active" data-gtab="g-radar">1. ⚡ Radar Correto/Incorreto</button>
+          <button type="button" class="tab-btn" data-gtab="g-class">2. 🏷️ Classificador Turbo</button>
+          <button type="button" class="tab-btn" data-gtab="g-vit">3. 💊 Pronto-Socorro Vitaminas</button>
+          <button type="button" class="tab-btn" data-gtab="g-enz">4. ⚙️ Fábrica de Enzimas</button>
+          <button type="button" class="tab-btn" data-gtab="g-bio">5. ⚛️ Bioelementos &amp; Wang</button>
+        </div>
+
+        <div class="tab-panel active" id="g-radar"></div>
+        <div class="tab-panel" id="g-class"></div>
+        <div class="tab-panel" id="g-vit"></div>
+        <div class="tab-panel" id="g-enz"></div>
+        <div class="tab-panel" id="g-bio"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         MÓDULO 8: SIMULADO OFICIAL DE 40 QUESTÕES + GERADOR DE QUIZ
+         ====================================================================== -->
+    <section id="simulado-quiz" class="module-section">
+      <div class="module-header">
+        <div>
+          <span class="module-kicker">Estrutura Oficial da Prova Final (20 Múltipla + 10 V/F + 10 Complete)</span>
+          <h2>📝 Simulado Final 40Q &amp; Gerador de Quiz Cronometrado</h2>
+        </div>
+        <span class="mono">Progresso Salvo Automaticamente</span>
+      </div>
+
+      <div class="tabs-shell">
+        <div class="tabs-bar">
+          <button type="button" class="tab-btn active" data-stab="s-sim40">📝 Simulado Oficial (40 Questões)</button>
+          <button type="button" class="tab-btn" data-stab="s-gen">🎲 Gerador de Quiz (Treino / Exame Cronometrado)</button>
+        </div>
+
+        <!-- SUB-ABA 1: SIMULADO 40Q -->
+        <div class="tab-panel active" id="s-sim40">
+          <div class="xp-banner" style="margin-bottom:12px;">
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <span class="stat-pill ok" id="simOk">✔ 0 Acertos</span>
+              <span class="stat-pill err" id="simErr">✘ 0 Erros</span>
+              <span class="stat-pill" id="simPct">0% Aproveitamento</span>
+              <span class="stat-pill" id="simDone">0 / 40 Respondidas</span>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn" id="btnSimShuffle">🔀 Embaralhar</button>
+              <button type="button" class="btn" id="btnSimReset">🗑️ Reiniciar</button>
+            </div>
+          </div>
+
+          <div class="pill-row" id="simFilters">
+            <button type="button" class="qfilter-btn active" data-sf="all">Todas (40)</button>
+            <button type="button" class="qfilter-btn" data-sf="mc">Múltipla (20)</button>
+            <button type="button" class="qfilter-btn" data-sf="vf">V/F (10)</button>
+            <button type="button" class="qfilter-btn" data-sf="comp">Complete (10)</button>
+            <button type="button" class="qfilter-btn" data-sf="carbo">Carbo</button>
+            <button type="button" class="qfilter-btn" data-sf="lipidos">Lípidos</button>
+            <button type="button" class="qfilter-btn" data-sf="vitaminas">Vitaminas</button>
+            <button type="button" class="qfilter-btn" data-sf="enzimas">Enzimas</button>
+            <button type="button" class="qfilter-btn" data-sf="proteinas">Proteínas</button>
+            <button type="button" class="qfilter-btn" data-sf="bioelementos">Bioelem.</button>
+            <button type="button" class="qfilter-btn" data-sf="wrong">Somente Erradas</button>
+            <button type="button" class="qfilter-btn" data-sf="unanswered">Não Respondidas</button>
+          </div>
+
+          <div id="simContainer"></div>
+        </div>
+
+        <!-- SUB-ABA 2: GERADOR DE QUIZ -->
+        <div class="tab-panel" id="s-gen">
+          <div class="grid-3" style="margin-bottom:14px;">
+            <div>
+              <div style="font-family:var(--font-mono); font-size:0.74rem; font-weight:700; color:var(--emerald); margin-bottom:6px;">1. QUANTIDADE</div>
+              <div class="pill-row" id="genCountBtns">
+                <button type="button" class="pill-btn" data-gc="10">10 Q</button>
+                <button type="button" class="pill-btn active" data-gc="20">20 Q</button>
+                <button type="button" class="pill-btn" data-gc="30">30 Q</button>
+              </div>
+            </div>
+            <div>
+              <div style="font-family:var(--font-mono); font-size:0.74rem; font-weight:700; color:var(--emerald); margin-bottom:6px;">2. ESCOPO</div>
+              <select id="genScopeSel" style="width:100%; padding:8px 10px; border-radius:8px; border:1px solid var(--border-editorial); background:var(--bg-paper); color:var(--text-main); font-weight:600;">
+                <option value="mix">Mix Completo (Peso da Final)</option>
+                <option value="carbo">🍞 Carbohidratos</option>
+                <option value="lipidos">🧈 Lípidos</option>
+                <option value="vitaminas">💊 Vitaminas</option>
+                <option value="enzimas">⚙️ Enzimas</option>
+                <option value="proteinas">🧬 Proteínas &amp; AA</option>
+                <option value="bioelementos">⚛️ Bioelementos</option>
+              </select>
+            </div>
+            <div>
+              <div style="font-family:var(--font-mono); font-size:0.74rem; font-weight:700; color:var(--emerald); margin-bottom:6px;">3. MODO</div>
+              <div class="pill-row" id="genModeBtns">
+                <button type="button" class="pill-btn active" data-gm="treino">🎓 Treino</button>
+                <button type="button" class="pill-btn" data-gm="exame">⏱️ Exame Cronometrado</button>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; margin-bottom:14px;">
+            <button type="button" class="btn" id="btnGenStart" style="background:var(--terracotta); color:#fbf6eb; border-color:var(--terracotta); padding:10px 18px; font-size:0.9rem;">🎲 Gerar Novo Quiz</button>
+            <div id="genHistBox" style="font-size:0.8rem; color:var(--text-muted);"></div>
+          </div>
+
+          <div id="genBar" style="display:none; background:#24201b; color:#fbf6eb; padding:13px 16px; border-radius:10px; margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+              <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                <span class="stat-pill" id="genModeLbl">🎓 TREINO</span>
+                <span class="stat-pill" id="genProgLbl">0 / 20</span>
+                <span class="stat-pill xp" id="genTimerLbl" style="display:none;">⏱️ 30:00</span>
+              </div>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="btn" id="btnGenPause" style="display:none;">⏸️ Pausar</button>
+                <button type="button" class="btn" id="btnGenFinish" style="background:var(--emerald); color:#fbf6eb; border-color:var(--emerald);">✔ Finalizar e Corrigir</button>
+              </div>
+            </div>
+            <div id="genDots" style="display:flex; flex-wrap:wrap; gap:5px;"></div>
+          </div>
+
+          <div id="genDiag" style="display:none; background:var(--bg-paper); border:2px solid var(--border-strong); border-radius:10px; padding:18px; margin-bottom:14px;"></div>
+          <div id="genList"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BARRA INFERIOR MOBILE -->
+  <nav class="mobile-appbar" aria-label="Navegação rápida mobile">
+    <a href="#mod-carbo"><span class="ico">🍞</span><span>Carbo</span></a>
+    <a href="#mod-lipidos"><span class="ico">🧈</span><span>Lípidos</span></a>
+    <a href="#mod-vitaminas"><span class="ico">💊</span><span>Vitam.</span></a>
+    <a href="#mod-enzimas"><span class="ico">⚙️</span><span>Enzimas</span></a>
+    <a href="#arena-jogos"><span class="ico">🎮</span><span>Jogos</span></a>
+    <a href="#simulado-quiz"><span class="ico">📝</span><span>40Q</span></a>
+  </nav>
+
+  <footer class="footer">
+    <strong>A Gazeta da Bioquímica • Ed. 1.0</strong> • Guia Definitivo para a Prova Final de Bioquímica I<br />
+    Carbohidratos • Lípidos • Vitaminas • Enzimas • Proteínas &amp; Aminoácidos • Bioelementos.
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      'use strict';
+
+      /* ======================================================================
+         CONFIGURAÇÃO GLOBAL & SENHA PRIVADA (FÁCIL DE EDITAR)
+         ====================================================================== */
+      const SENHA_TURMA = 'BIOQ2026';
+
+      /* ======================================================================
+         ESTRUTURAS DE DADOS MODULARES (FÁCIL MANUTENÇÃO)
+         ====================================================================== */
+      const DATA_CARBO = {
+        disac: {
+          sacarosa: { nome: 'Sacarosa (Azúcar de mesa)', formula: 'Glucosa + Fructosa', link: 'Enlace glucosídico', obs: 'Disacárido solúvel em água, doce e que sofre hidrólise.' },
+          lactosa: { nome: 'Lactosa (Azúcar de la leche)', formula: 'Glucosa + Galactosa', link: 'Enlace glucosídico', obs: '⚠️ Atenção: a intolerância à lactose ocorre por deficiência da enzima <strong>lactasa</strong>. A galactosa é essencial para células cerebrais.' },
+          maltosa: { nome: 'Maltosa (Azúcar de malta)', formula: 'Glucosa + Glucosa', link: 'Enlace glucosídico', obs: 'Produzida na digestão do amido; menos doce que a galactosa e mais doce que a celulose.' }
+        },
+        monos: {
+          triosa: { nome: 'Gliceraldehído', c: 3, pos: 'Extremidade (C1)', clsPos: 'Aldosa', clsC: 'Triosa', formula: 'C₃H₆O₃', tip: 'Pegadinha: Triosa (3 carbonos) ≠ Trisacárido (3 açúcares)!' },
+          tetrosa: { nome: 'Eritrosa', c: 4, pos: 'Extremidade (C1)', clsPos: 'Aldosa', clsC: 'Tetrosa', formula: 'C₄H₈O₄', tip: 'Monossacarídeo de 4 carbonos com grupo carbonilo na ponta.' },
+          ribosa: { nome: 'Ribosa (ARN)', c: 5, pos: 'Extremidade (C1)', clsPos: 'Aldosa', clsC: 'Pentosa', formula: 'C₅H₁₀O₅', tip: 'Pentose do ARN! No ADN é a Desoxirribosa (C₅H₁₀O₄).' },
+          glucosa: { nome: 'Glucosa (Aldohexosa)', c: 6, pos: 'Extremidade (C1)', clsPos: 'Aldosa', clsC: 'Hexosa', formula: 'C₆H₁₂O₆', tip: 'Monossacarídeo mais abundante no sangue; combustível primário do cérebro.' },
+          fructosa: { nome: 'Fructosa (Cetohexosa)', c: 6, pos: 'Carbono Secundário (C2)', clsPos: 'Cetosa', clsC: 'Hexosa', formula: 'C₆H₁₂O₆', tip: '⚠️ Carbonilo no meio (C2) = CETOSA! É o açúcar da fruta e o mais doce.' }
+        }
+      };
+
+      const DATA_LIPIDOS = {
+        terpenos: {
+          '2': { nome: 'Monoterpenos (2 isoprenos)', ex: 'Geraniol, Mentol', func: 'Aromas / essências vegetais (fitoterapia).', obs: 'Regra da metade: 2 ÷ 2 = 1 (Mono).' },
+          '3': { nome: 'Sesquiterpenos (3 isoprenos)', ex: 'Farnesol', func: 'Perfumes e essências.', obs: '⚠️ Exceção da regra da metade: 3 isoprenos = Sesqui!' },
+          '4': { nome: 'Diterpenos (4 isoprenos)', ex: 'Fitol, Vitaminas A, E e K', func: 'Vitaminas lipossolúveis e pigmentos.', obs: '⚠️ PEGADINHA: Vitamina D NÃO é terpeno — ela é derivada do colesterol (ESTEROIDE)!' },
+          '6': { nome: 'Triterpenos (6 isoprenos)', ex: 'Escualeno', func: 'Intermediário fundamental na síntese do colesterol.', obs: '6 ÷ 2 = 3 (Tri). Pergunta clássica de prova!' },
+          '8': { nome: 'Tetraterpenos (8 isoprenos)', ex: 'Caroteno (Betacaroteno), Xantofilas', func: 'Pigmentos vegetais; betacaroteno é precursor da Vitamina A.', obs: '8 ÷ 2 = 4 (Tetra).' },
+          'n': { nome: 'Politerpenos (n isoprenos)', ex: 'Látex, Caucho (cortiça/borracha)', func: 'Isolantes térmicos e elétricos.', obs: 'Múltiplas unidades de isopreno (5C).' }
+        },
+        eicosanoides: {
+          cox: { enz: 'Ciclooxigenasa (COX)', deriv: 'Prostaglandinas e Tromboxanos', acao: '<strong>Prostaglandinas:</strong> vasodilatadoras, mediadoras de inflamação, dor e febre (inibidas por AINEs como ibuprofeno/AAS).<br/><strong>Tromboxanos:</strong> vasoconstritores e agregação plaquetária.' },
+          lox: { enz: 'Lipoxigenasa (LOX)', deriv: 'Leucotrienos e Lipoxinas', acao: '<strong>Leucotrienos:</strong> mediadores inflamatórios e broncoconstrição (alergias/asma).<br/><strong>Lipoxinas:</strong> atuam na resolução da inflamação.' }
+        },
+        lipoproteinas: {
+          quilo: { nome: 'Quilomicrones', origem: 'Intestino (Dieta)', pass: 'Lípidos exógenos da dieta (TAG)', dest: 'Hígado (Fígado)', clin: 'Transportam a gordura absorvida na alimentação até o fígado.' },
+          vldl: { nome: 'VLDL (Muy Baja Densidad)', origem: 'Hígado', pass: 'Ácidos grasos / TAG endógenos', dest: 'Tejidos extrahepáticos', clin: 'Distribui triglicerídeos sintetizados no fígado para os tecidos.' },
+          ldl: { nome: 'LDL (Baja Densidad)', origem: 'Hígado', pass: 'Colesterol (dieta ou endógeno)', dest: 'Tejidos extrahepáticos', clin: '⚠️ Em excesso deposita-se nas artérias, causando <strong>aterosclerose</strong>.' },
+          hdl: { nome: 'HDL (Alta Densidad)', origem: 'Tejidos extrahepáticos', pass: 'Excesso de colesterol', dest: 'Hígado (para formar sales biliares)', clin: 'Transporte reverso cardioprotetor ("faxineiro" do colesterol).' }
+        },
+        digestao: {
+          lipasa: { org: 'Páncreas', sub: 'Triglicéridos (TAG)', prod: '1,2-DAG → 2-MAG + Ácidos grasos', obs: 'Sua ação é potencializada pelos ácidos biliares.' },
+          isomerasa: { org: '⚠️ INTESTINO DELGADO (Única fora do pâncreas!)', sub: '2-MAG (2-monoacilglicerol)', prod: '1-MAG (1-monoacilglicerol)', obs: 'Pegadinha frequente: todas as outras 3 vêm do pâncreas!' },
+          colest: { org: 'Páncreas', sub: 'Éster de colesterol', prod: 'Colesterol libre + Ácido graso', obs: 'Atua por reação de hidrólise.' },
+          fosfo: { org: 'Páncreas', sub: 'Glicerofosfolípido', prod: 'Lisofosfolípido + Ácido graso', obs: 'Degrada fosfolípidos da dieta no intestino.' }
+        }
+      };
+
+      const DATA_VITAMINAS = [
+        { id: 'A', sol: 'Liposoluble', grp: 'lipo', quim: 'Retinol', ativa: 'Retinol / Retinal / Ác. Retinoico', mec: 'Precursor vegetal: Betacaroteno (terpeno). 90% armazenada no fígado. Proteína transportadora RBP depende de <strong>Zinco</strong>. Forma a <strong>rodopsina</strong> na retina.', def: 'Ceguera nocturna (nictalopía), xeroftalmia, manchas de Bitot.', hiper: 'Hepatomegalia, efeito teratogênico (gestantes).' },
+        { id: 'D', sol: 'Liposoluble', grp: 'lipo', quim: 'Calciferol', ativa: 'Calcitriol (1,25-dihidroxicolecalciferol — nos RINS)', mec: 'Sol ativa 7-dehidrocolesterol → Fígado (calcidiol) → Rins (calcitriol). Cofator: <strong>Magnésio</strong>. Regula absorção de Ca e P.', def: 'Raquitismo (crianças), Osteomalacia (adultos), Osteoporose. Insuficiência renal causa déficit.', hiper: 'Calcinose (calcificação de tecidos moles).' },
+        { id: 'E', sol: 'Liposoluble', grp: 'lipo', quim: 'Tocoferol', ativa: 'Alfa-tocoferol', mec: 'Formas: tocoferóis e tocotrienóis (α, β, δ, γ). Armazenada principalmente no <strong>tecido adiposo</strong>. Absorção ↑ por TAG de cadeia média e ↓ por AG poli-insaturados. Potente antioxidante.', def: 'Anemia hemolítica (prematuros, hemácias <120 dias) e Ataxia.', hiper: 'Baixa toxicidade, mas doses altas interferem na Vitamina K.' },
+        { id: 'K', sol: 'Liposoluble', grp: 'lipo', quim: 'Filoquinona', ativa: 'Hidroquinona (KH₂) via enzima reductasa', mec: 'K1 Filoquinona (vegetal), K2 Menaquinona (bacteriana), K3 Menadiona (sintética). Ativa <strong>carboxilasas</strong> → forma aminoácido <strong>GLA</strong> → protrombina, fatores VII, IX, X e osteocalcina.', def: 'Hemorragias (protocolo obrigatório no recém-nascido).', hiper: 'Warfarina inibe a enzima reductasa, bloqueando a ativação de K.' },
+        { id: 'B1', sol: 'Hidrosoluble', grp: 'hidro', quim: 'Tiamina', ativa: 'TPP (Pirofosfato de Tiamina — NÃO TTP!)', mec: 'Anel pirimidina + anel tiazol (com enxofre S) + ponte de metileno. Atua no Ciclo de Krebs, Via das Pentosas e Descarboxilação oxidativa. Risco em alcoólicos crônicos.', def: 'Beriberi Húmedo (coração, dispneia, edema MMII) e Beriberi Seco (neuropatia periférica).', hiper: 'Excesso excretado na urina.' },
+        { id: 'B2', sol: 'Hidrosoluble', grp: 'hidro', quim: 'Riboflavina', ativa: 'Flavocoenzimas FAD e FMN', mec: 'Flavina (3 anéis = cor amarela) + Ribitol (grupos -OH = solúvel em água). Coenzima em reações redox.', def: 'Queilitis angular, glositis (língua magenta), edema oral, dermatite genital.', hiper: 'Urina amarelo-fluorescente inofensiva.' },
+        { id: 'B3', sol: 'Hidrosoluble', grp: 'hidro', quim: 'Niacina / Nicotinamida / Ác. Nicotínico / Vit. PP', ativa: 'NAD y NADP', mec: 'Coenzimas fundamentais em reações de oxidação-redução do metabolismo energético.', def: 'Pelagra = Enfermedad de las 3D (Diarrea, Dermatitis [guantes de pelagra], Demencia).', hiper: 'Agrava HTA, gota e diabetes; rubor cutâneo.' },
+        { id: 'B6', sol: 'Hidrosoluble', grp: 'hidro', quim: 'Piridoxina / Piridoxal / Piridoxamina', ativa: 'PLP (Fosfato de Piridoxal)', mec: 'Atua na <strong>transaminación</strong> (ativa enzimas TGO e TGP!), síntese do grupo hemo e neurotransmissores (serotonina, dopamina, adrenalina, GABA).', def: 'Anemia sideroblástica (sobrecarga de ferro), neuropatia periférica, dermatite, glosite.', hiper: 'Neuropatia sensorial em megadoses crônicas.' },
+        { id: 'B9', sol: 'Hidrosoluble', grp: 'hidro', quim: 'Ácido Fólico', ativa: 'Tetrahidrofolato (THF)', mec: 'Folato (natural em folhas verdes) vs. Ácido Fólico (sintético/enriquecido). Síntese de DNA, purinas, pirimidinas e formação do sistema nervoso fetal.', def: 'Anemia megaloblástica e Defeitos do Tubo Neural (espinha bífida).', hiper: 'Pode mascarar a deficiência neurológica de Vitamina B12.' },
+        { id: 'B12', sol: 'Hidrosoluble (Única armazenada!)', grp: 'hidro', quim: 'Cobalamina', ativa: 'Metilcobalamina / Adenosilcobalamina (4 formas: metil, hidroxi, ciano, adenosil)', mec: 'Única hidrossolúvel armazenada (fígado 2–5 anos). Único metal central = <strong>Cobalto (Co — NUNCA CO!)</strong>. Absorção exige <strong>Factor Intrínseco (FI)</strong>.', def: 'Anemia megaloblástica / perniciosa + alterações neurológicas graves.', hiper: 'Riscos clássicos: veganos, cirurgia bariátrica, uso crônico de omeprazol (IBP) e metformina.' },
+        { id: 'C', sol: 'Hidrosoluble (Fora do Complexo B)', grp: 'hidro', quim: 'Ácido Ascórbico', ativa: 'Forma reduzida (Ác. Ascórbico) vs. Oxidada (Ác. Dehidroascórbico)', mec: 'Termolábil (perde-se no calor). Ativa enzimas de <strong>hidroxilação</strong>: Dopamina hidroxilasa (catecolaminas), Lisina e Prolina hidroxilasa (colágeno e osteocalcina). Aumenta absorção de ferro vegetal.', def: 'Escorbuto (sangramento gengival, perda dentária, hemorragias).', hiper: 'Doses > 2.000 mg/dia aumentam risco de cálculos renais.' }
+      ];
+
+      const DATA_ENZIMAS = {
+        classes: [
+          { nome: '1. Oxidorreductasas', desc: 'Catalisam reações de <strong>transferência de elétrons ou hidrogênios</strong> (oxidorredução). ⚠️ Na prova, a professora costuma omitir "oxidorredução" e escrever "transferência de elétrons/hidrogênios"!' },
+          { nome: '2. Transferasas', desc: 'Catalisam a <strong>transferência de qualquer grupo químico</strong> (amino, carboxilo, fosfato) <strong>EXCETO elétrons e hidrogênios</strong>.' },
+          { nome: '3. Hidrolasas', desc: 'Catalisam reações de quebra (<strong>hidrólise</strong>) <strong>COM presença de água</strong>.' },
+          { nome: '4. Liasas', desc: 'Catalisam reações de quebra/remoção de grupos <strong>SEM presença de água</strong> e sem oxidação.' },
+          { nome: '5. Isomerasas', desc: 'Catalisam reações de <strong>isomeria</strong> (mudança na geometria tridimensional / rearranjo interno).' },
+          { nome: '6. Ligasas', desc: 'Catalisam a <strong>união de duas moléculas utilizando energia (ATP)</strong>.' }
+        ],
+        inib: {
+          comp: '<strong>Reversível Competitiva:</strong> o inibidor compete diretamente pelo <strong>sítio ativo</strong> da enzima. É reversível porque aumentar a concentração de substrato [S] desloca o inibidor.',
+          acomp: '<strong>Reversível Acompetitiva:</strong> o inibidor NÃO entra no sítio ativo livre — ele se une ao complexo já formado (<strong>ES</strong>), gerando o complexo inativo <strong>ESI (Enzima-Substrato-Inibidor)</strong>.',
+          irrev: '<strong>Irreversível:</strong> o inibidor liga-se permanentemente ao sítio ativo (a enzima é inutilizada e o corpo precisa sintetizar outra). Exemplo clássico: <strong>AAS (Ácido Acetilsalicílico)</strong> inibindo irreversivelmente a <strong>COX-1</strong> plaquetária.',
+          alost: '<strong>Alostérica:</strong> moduladores ligam-se fora do sítio ativo, podendo ter efeito <strong>positivo</strong> (ativador) ou <strong>negativo</strong> (inibidor).' }
+      };
+
+      const DATA_PROTEINAS = {
+        structs: {
+          '1': '<strong>1ª Estrutura Primária:</strong> sequência linear de aminoácidos. Ligação: <strong><span class="es">Enlace peptídico</span></strong>. Papel: <strong>DETERMINA a especificidade (função)</strong>, mas a proteína ainda não está ativa.',
+          '2': '<strong>2ª Estrutura Secundária:</strong> dobramento local em <strong><span class="es">Alfa-hélice</span></strong> ou <strong><span class="es">Lámina beta / hoja plegada</span></strong> (sempre escreva o nome completo!). Ligação: <strong><span class="es">Puentes / enlaces de hidrógeno</span></strong>.',
+          '3': '<strong>3ª Estrutura Terciária:</strong> formato 3D final (globular, fibroso ou misto). Interações: <strong>puentes de disulfuro, puentes de hidrógeno, fuerzas de Van der Waals, interacciones hidrofóbicas</strong>. Papel: <strong>ATIVA a especificidade/função!</strong>',
+          '4': '<strong>4ª Estrutura Quaternária:</strong> presente apenas em proteínas com <strong>2 ou mais cadeias polipeptídicas</strong> (ex.: hemoglobina). Interações: pontes de H, iônicas, hidrofóbicas e dissulfeto.',
+          desnat: '<strong>🔥 PROTEÍNA DESNATURALIZADA (Calor / Mudança de pH):</strong><br/>• <strong>PERDE:</strong> estruturas <strong>3ª e 4ª</strong> + propriedade de <strong>SOLUBILIDADE</strong> (torna-se insolúvel e forma precipitados; conformação muito aberta com máxima interação com o solvente).<br/>• <strong>MANTÉM:</strong> estruturas <strong>1ª e 2ª</strong> (por isso NÃO perde a especificidade primária!).'
+        },
+        gruposR: [
+          { lbl: 'Hidrocarboneto aberto', cls: 'Alifático neutro con cadena no polar (apolar)', obs: 'Apenas C e H em cadeia aberta.' },
+          { lbl: 'Grupo -OH em C saturado', cls: 'Hidroxiaminoácido', obs: 'Presença de grupo alcoólico na cadeia lateral.' },
+          { lbl: 'Anel Benzeno', cls: 'Aminoácido aromático', obs: 'Presença de anel aromático (benzeno).' },
+          { lbl: 'Enxofre (S)', cls: 'Aminoácido azufrado (Cisteína y Metionina)', obs: '⚠️ Relação direta com Bioelementos: o Enxofre (S) é bioelemento PRIMÁRIO!' },
+          { lbl: 'Grupo Amida (N + O)', cls: 'Aminoácido ácido / amida', obs: 'Cadeia lateral contendo nitrogênio + oxigênio (amida).' },
+          { lbl: 'Grupo Amina (só N)', cls: 'Aminoácido básico', obs: 'Cadeia lateral com nitrogênio sem oxigênio.' },
+          { lbl: 'Anel Pirrolidínico', cls: 'Iminoácido (Prolina)', obs: '⚠️ Decore o nome exato do anel: <strong>anillo pirrolidínico</strong>!' }
+        ],
+        pat: {
+          marasmo: '<strong>Marasmo:</strong> desnutrição <strong>total severa</strong> (déficit de proteínas + carboidratos/calorias). Sinais: perda de cabelo, <strong>fisionomia de ancião</strong> (não "fisiologia"!), pele enrugada/pegajosa e massa muscular reduzida.',
+          kwash: '<strong>Kwashiorkor:</strong> dieta com carboidratos/lipídios, mas <strong>nula em proteínas</strong>. Sinais: descamação da pele, <strong>retenção de líquido / edema (fóvea)</strong> (⚠️ NUNCA escreva "barriga d\'água"!), distensão abdominal e <strong>cara de luna llena</strong>.',
+          caquexia: '<strong>Caquexia:</strong> deficiência proteica <strong>consequência de uma patologia</strong> grave (ex.: câncer, SIDA/AIDS). Principal característica: acentuada perda de massa muscular.'
+        }
+      };
+
+      const DATA_BIOELEMENTOS = [
+        { sym: 'C', nome: 'Carbono', cls: 'primario', pct: 'Mayoritario (>0,1%)', func: 'Esqueleto das biomoléculas orgânicas; proporciona grandes quantidades de energia.', def: 'Base estrutural orgânica.' },
+        { sym: 'H', nome: 'Hidrógeno', cls: 'primario', pct: 'Mayoritario (>0,1%)', func: 'Estrutura da água, lubrificação articular e produção de ATP.', def: 'Desequilíbrio hídrico e energético.' },
+        { sym: 'O', nome: 'Oxígeno', cls: 'primario', pct: 'Mayoritario (>0,1%)', func: '<strong>Bioelemento mais abundante</strong>; participação especial na respiração celular (glicólise e cadeia respiratória).', def: 'Hipóxia / falha na respiração celular.' },
+        { sym: 'N', nome: 'Nitrógeno', cls: 'primario', pct: 'Mayoritario (>0,1%)', func: 'Essencial em aminoácidos, proteínas (~16%) e ácidos nucleicos.', def: 'Déficit proteico (marasmo, kwashiorkor).' },
+        { sym: 'P', nome: 'Fósforo', cls: 'primario', pct: 'Mayoritario (>0,1%)', func: 'Formação de ossos/dentes e produção de energia (ATP); fosfolípidos.', def: 'Fragilidade óssea e déficit energético.' },
+        { sym: 'S', nome: 'Azufre', cls: 'primario', pct: 'Mayoritario (>0,1%)', func: 'Antioxidante; forma proteínas estruturais (<strong>colágeno e queratina</strong>) e aminoácidos <strong>cisteína e metionina</strong>.', def: 'Alterações de pele, unhas, cabelo e colágeno.' },
+        { sym: 'Ca', nome: 'Calcio', cls: 'secundario', pct: 'Mayoritario (>0,1%)', func: 'Contração muscular, ossos e dentes saudáveis, coagulação sanguínea.', def: 'Osteoporose, raquitismo, distúrbios de coagulação.' },
+        { sym: 'Na', nome: 'Sodio', cls: 'secundario', pct: 'Mayoritario (>0,1%)', func: 'Regula metabolismo celular, pressão arterial, volume sanguíneo e acidez digestiva.', def: 'Hiponatremia, queda de PA.' },
+        { sym: 'K', nome: 'Potasio', cls: 'secundario', pct: 'Mayoritario (>0,1%)', func: 'Excitabilidade neuromuscular e ritmo cardíaco.', def: 'Ritmos cardíacos anormais (arritmias) e fraqueza muscular.' },
+        { sym: 'Cl', nome: 'Cloro', cls: 'secundario', pct: 'Mayoritario (>0,1%)', func: 'Equilíbrio osmótico e ácido-básico (HCl gástrico).', def: 'Desequilíbrio eletrolítico.' },
+        { sym: 'Mg', nome: 'Magnesio', cls: 'secundario', pct: 'Mayoritario (>0,1%)', func: 'Cofator enzimático essencial (ex.: ativação da Vitamina D).', def: 'Cãibras, fadiga, falha enzimática.' },
+        { sym: 'Fe', nome: 'Hierro', cls: 'oligo', pct: 'Traza (0,1% a 0,0001%)', func: 'Transporte de O₂ na hemoglobina (grupo hemo).', def: 'Anemia ferropênica.' },
+        { sym: 'I', nome: 'Yodo', cls: 'oligo', pct: 'Ultratraza (<0,0001%)', func: 'Síntese de hormônios tireoidianos.', def: '<strong>Bocio e Hipotiroidismo</strong>.' },
+        { sym: 'Zn', nome: 'Zinc', cls: 'oligo', pct: 'Traza', func: 'Cicatrização de feridas, imunidade, transporte de Vitamina A (RBP).', def: 'Má cicatrização, imunodeficiência.' },
+        { sym: 'Cu', nome: 'Cobre', cls: 'oligo', pct: 'Traza', func: 'Cofator enzimático e metabolismo do ferro.', def: 'Anemia, artrite, doenças cardiovasculares.' },
+        { sym: 'F', nome: 'Flúor', cls: 'oligo', pct: 'Traza', func: 'Proteção do esmalte dentário e ossos.', def: 'Cáries dentárias.' }
+      ];
+
+      /* ======================================================================
+         DADOS DOS 5 MINI-JOGOS DA ARENA
+         ====================================================================== */
+      const GAMES_DATA = {
+        radar: [
+          { stmt: 'Los fosfolípidos y glucolípidos son compuestos ANFÓTEROS.', ans: false, exp: 'INCORRETO! Lípidos são <strong>ANFIPÁTICOS</strong> (cabeça polar + cauda apolar). <strong>Proteínas</strong> é que são ANFÓTERAS!' },
+          { stmt: 'La formación de proteínas une el grupo carboxilo de un AA con el grupo amino del siguiente, liberando agua.', ans: true, exp: 'CORRETO! Sempre nessa ordem: carboxilo → amino (reação de condensação).' },
+          { stmt: 'Una triosa y un trisacárido son sinónimos porque ambos tienen 3 carbonos.', ans: false, exp: 'INCORRETO! <strong>Triosa</strong> tem 3 carbonos; <strong>Trisacárido</strong> tem 3 açúcares (monossacarídeos).' },
+          { stmt: 'La vitamina D pertenece al grupo de los diterpenos junto con las vitaminas A, E y K.', ans: false, exp: 'INCORRETO! A, E e K são diterpenos, mas a <strong>Vitamina D é um ESTEROIDE</strong> (derivada do colesterol).' },
+          { stmt: 'Los ácidos biliares favorecen la absorción de vitaminas liposolubles como la tiamina (B1).', ans: false, exp: 'INCORRETO! Tiamina (B1) é <strong>hidrossolúvel</strong>! Ácidos biliares ajudam na absorção de A, D, E e K.' },
+          { stmt: 'La enzima isomerasa que transforma 2-MAG en 1-MAG es producida en el intestino delgado.', ans: true, exp: 'CORRETO! É a ÚNICA das 4 enzimas digestivas lipídicas produzida no intestino (as outras 3 vêm do pâncreas).' },
+          { stmt: 'El azufre (S) es un bioelemento secundario presente en la cisteína y metionina.', ans: false, exp: 'INCORRETO! O Enxofre (S) faz parte do CHONP<strong>S</strong> — é bioelemento <strong>PRIMÁRIO</strong>!' },
+          { stmt: 'Existe una clasificación de bioelementos en primarios, secundarios y terciarios.', ans: false, exp: 'INCORRETO! <strong>NÃO existe bioelemento terciário</strong> — o 3º grupo chama-se <strong>Oligoelementos</strong>.' },
+          { stmt: 'La forma activa de la vitamina B1 (Tiamina) se denomina TPP (pirofosfato de tiamina).', ans: true, exp: 'CORRETO! Atenção para não confundir com "TTP".' },
+          { stmt: 'La vitamina B12 contiene el metal Cobalto cuyo símbolo químico correcto es CO.', ans: false, exp: 'INCORRETO! O símbolo do Cobalto é <strong>Co</strong> (C maiúsculo, o minúsculo). CO é monóxido de carbono!' },
+          { stmt: 'Todos los aminoácidos presentan actividad óptica, sin ninguna excepción.', ans: false, exp: 'INCORRETO! A <strong>Glicina</strong> é a exceção porque não tem carbono quiral.' },
+          { stmt: 'Al desnaturalizarse una proteína por calor o pH, pierde sus estructuras terciaria y cuaternaria, y pierde solubilidad.', ans: true, exp: 'CORRETO! Mantém 1ª e 2ª, perde 3ª, 4ª e solubilidade.' },
+          { stmt: 'La estructura terciaria determina la especificidad y la primaria la activa.', ans: false, exp: 'INCORRETO (invertido)! A <strong>Primária DETERMINA</strong> e a <strong>Terciária ATIVA</strong> a especificidade.' },
+          { stmt: 'Las vitaminas constituyen una importante fuente directa de energía (kcal) para el organismo.', ans: false, exp: 'INCORRETO! Vitaminas <strong>NÃO</strong> fornecem energia; atuam como coenzimas.' },
+          { stmt: 'La vitamina B12 es la única vitamina hidrosoluble que se almacena en el hígado durante 2 a 5 años.', ans: true, exp: 'CORRETO! Exceção clássica das hidrossolúveis.' },
+          { stmt: 'En la inhibición acompetitiva, el inhibidor se une al complejo enzima-sustrato formando ESI.', ans: true, exp: 'CORRETO! Só se liga depois que ES já está formado.' }
+        ],
+        classif: [
+          { item: 'Cerebrósidos', ans: 'Lípido Saponificable Complejo (Glucolípido)', opts: ['Lípido Saponificable Simple', 'Lípido Saponificable Complejo (Glucolípido)', 'Lípido Insaponificable (Terpeno)', 'Polisacárido Estructural'] },
+          { item: 'Tromboxanos', ans: 'Lípido Insaponificable (Eicosanoide — COX)', opts: ['Lípido Saponificable Complejo', 'Lípido Insaponificable (Eicosanoide — COX)', 'Lípido Insaponificable (Esteroide)', 'Disacárido'] },
+          { item: 'Escualeno', ans: 'Lípido Insaponificable (Triterpeno)', opts: ['Lípido Insaponificable (Triterpeno)', 'Lípido Saponificable Simple', 'Lípido Insaponificable (Eicosanoide)', 'Monosacárido Cetosa'] },
+          { item: 'Ceras', ans: 'Lípido Saponificable Simple', opts: ['Lípido Saponificable Simple', 'Lípido Saponificable Complejo', 'Lípido Insaponificable', 'Polisacárido de Reserva'] },
+          { item: 'Fosfolípidos', ans: 'Lípido Saponificable Complejo', opts: ['Lípido Saponificable Simple', 'Lípido Saponificable Complejo', 'Lípido Insaponificable (Terpeno)', 'Oligosacárido'] },
+          { item: 'Maltosa', ans: 'Disacárido (Glucosa + Glucosa)', opts: ['Monosacárido Aldosa', 'Disacárido (Glucosa + Glucosa)', 'Polisacárido de Reserva', 'Lípido Simple'] },
+          { item: 'Quitina', ans: 'Polisacárido Estructural', opts: ['Polisacárido de Reserva', 'Polisacárido Estructural', 'Disacárido', 'Lípido Complejo'] },
+          { item: 'Fructosa', ans: 'Monosacárido — Cetohexosa', opts: ['Monosacárido — Aldohexosa', 'Monosacárido — Cetohexosa', 'Disacárido', 'Polisacárido'] },
+          { item: 'Glucógeno', ans: 'Polisacárido de Reserva Animal', opts: ['Polisacárido de Reserva Animal', 'Polisacárido de Reserva Vegetal', 'Polisacárido Estructural', 'Oligosacárido'] },
+          { item: 'Ácidos Biliares', ans: 'Lípido Insaponificable (Esteroide)', opts: ['Lípido Saponificable Simple', 'Lípido Insaponificable (Esteroide)', 'Lípido Insaponificable (Terpeno)', 'Enzima Hidrolasa'] }
+        ],
+        vit: [
+          { pista: 'Paciente con Pelagra (Enfermedad de las 3D: Diarrea, Dermatitis en guantes y Demencia). Forma activa: NAD/NADP.', ans: 'Niacina (Vitamina B3)', opts: ['Tiamina (B1)', 'Riboflavina (B2)', 'Niacina (Vitamina B3)', 'Piridoxina (B6)'] },
+          { pista: 'Anemia sideroblástica con sobrecarga de hierro + niveles bajos de transaminasas TGO/TGP (coenzima PLP).', ans: 'Piridoxina (Vitamina B6)', opts: ['Ácido Fólico (B9)', 'Cobalamina (B12)', 'Piridoxina (Vitamina B6)', 'Ácido Ascórbico (C)'] },
+          { pista: 'Paciente alcohólico crónico con Beriberi Húmedo (disnea, edema de MMII). Coenzima: TPP.', ans: 'Tiamina (Vitamina B1)', opts: ['Tiamina (Vitamina B1)', 'Riboflavina (B2)', 'Niacina (B3)', 'Filoquinona (K)'] },
+          { pista: 'Sangrado gingival, pérdida dentaria y escorbuto. Activa prolina y lisina hidroxilasas para colágeno.', ans: 'Ácido Ascórbico (Vitamina C)', opts: ['Retinol (A)', 'Calciferol (D)', 'Ácido Ascórbico (Vitamina C)', 'Tocoferol (E)'] },
+          { pista: 'Queilitis angular y glositis (lengua magenta). Flavocoenzimas FAD y FMN.', ans: 'Riboflavina (Vitamina B2)', opts: ['Riboflavina (Vitamina B2)', 'Tiamina (B1)', 'Niacina (B3)', 'Cobalamina (B12)'] },
+          { pista: 'Paciente bariátrico con uso crónico de omeprazol y metformina: anemia megaloblástica + alteración neurológica grave. Metal central: Co.', ans: 'Cobalamina (Vitamina B12)', opts: ['Ácido Fólico (B9)', 'Cobalamina (Vitamina B12)', 'Piridoxina (B6)', 'Tocoferol (E)'] },
+          { pista: 'Ceguera nocturna (nictalopía), xeroftalmia y manchas de Bitot. Precursor vegetal: betacaroteno.', ans: 'Retinol (Vitamina A)', opts: ['Retinol (Vitamina A)', 'Calciferol (D)', 'Filoquinona (K)', 'Tocoferol (E)'] },
+          { pista: 'Niño con raquitismo / adulto con osteomalacia. Forma activa producida en los riñones: Calcitriol.', ans: 'Calciferol (Vitamina D)', opts: ['Retinol (A)', 'Calciferol (Vitamina D)', 'Tocoferol (E)', 'Filoquinona (K)'] },
+          { pista: 'Hemorragias en recién nacido o paciente tratado con Warfarina (inhibe reductasa). Activa carboxilasas → GLA.', ans: 'Filoquinona (Vitamina K)', opts: ['Tocoferol (E)', 'Filoquinona (Vitamina K)', 'Ácido Ascórbico (C)', 'Calciferol (D)'] },
+          { pista: 'Deficiencia causa anemia hemolítica en prematuros y ataxia. Almacenada principalmente en tejido adiposo.', ans: 'Tocoferol (Vitamina E)', opts: ['Tocoferol (Vitamina E)', 'Retinol (A)', 'Ácido Fólico (B9)', 'Niacina (B3)'] }
+        ],
+        enz: [
+          { pista: 'Catalizan la transferencia de electrones o hidrógenos.', ans: 'Oxidorreductasas', opts: ['Oxidorreductasas', 'Transferasas', 'Hidrolasas', 'Liasas'] },
+          { pista: 'Catalizan la transferencia de grupos químicos (como amino o fosfato) EXCEPTO electrones e hidrógenos.', ans: 'Transferasas', opts: ['Oxidorreductasas', 'Transferasas', 'Isomerasas', 'Ligasas'] },
+          { pista: 'Catalizan reacciones de ruptura/hidrólisis SIN presencia de agua y sin oxidación.', ans: 'Liasas', opts: ['Hidrolasas', 'Liasas', 'Ligasas', 'Transferasas'] },
+          { pista: 'Unen dos moléculas utilizando energía procedente del ATP.', ans: 'Ligasas', opts: ['Hidrolasas', 'Liasas', 'Isomerasas', 'Ligasas'] },
+          { pista: 'Un único sustrato encaja perfectamente sin alterar la geometría del sitio activo (Especificidad Absoluta).', ans: 'Modelo Llave-Cerradura (Fischer)', opts: ['Modelo Llave-Cerradura (Fischer)', 'Modelo Encaje Inducido (Koshland)', 'Inhibición Acompetitiva', 'Regulación Alostérica'] },
+          { pista: 'El sitio activo modifica su conformación para recibir un grupo de sustratos (Especificidad Relativa).', ans: 'Modelo Encaje Inducido (Koshland)', opts: ['Modelo Llave-Cerradura (Fischer)', 'Modelo Encaje Inducido (Koshland)', 'Inhibición Irreversible', 'Punto de Saturación'] },
+          { pista: 'El ácido acetilsalicílico (AAS) inactiva permanentemente la COX-1 plaquetaria.', ans: 'Inhibición Irreversible', opts: ['Inhibición Competitiva', 'Inhibición Acompetitiva (ESI)', 'Inhibición Irreversible', 'Activación por Cofactor'] },
+          { pista: 'Enzima elevada fisiológicamente de forma NORMAL durante el crecimiento infantil y el embarazo.', ans: 'Fosfatasa Alcalina (FA)', opts: ['TGO / TGP', 'Fosfatasa Alcalina (FA)', 'GGT', 'Lipasa Pancreática'] }
+        ],
+        bio: [
+          { pista: 'Fósforo (P) y Azufre (S) pertenecen a cuál clasificación general?', ans: 'Bioelementos Primarios (CHONPS)', opts: ['Bioelementos Primarios (CHONPS)', 'Bioelementos Secundarios', 'Oligoelementos', 'Bioelementos Terciarios'] },
+          { pista: 'Calcio (Ca), Sodio (Na), Potasio (K) y Magnesio (Mg) son:', ans: 'Bioelementos Secundarios', opts: ['Bioelementos Primarios', 'Bioelementos Secundarios', 'Oligoelementos', 'Ultratazas'] },
+          { pista: 'Hierro (Fe), Yodo (I) y Zinc (Zn) pertenecen a:', ans: 'Oligoelementos', opts: ['Bioelementos Primarios', 'Bioelementos Secundarios', 'Oligoelementos', 'Bioelementos Terciarios'] },
+          { pista: 'La deficiencia de Yodo (I) produce principalmente:', ans: 'Bocio e Hipotiroidismo', opts: ['Anemia ferropênica', 'Bocio e Hipotiroidismo', 'Raquitismo', 'Escorbuto'] },
+          { pista: 'Bioelementos con porcentaje entre 0,1% y 0,0001% se clasifican (según cantidad) como:', ans: 'Trazas', opts: ['Mayoritarios', 'Trazas', 'Ultratazas', 'Secundarios'] },
+          { pista: 'Bioelemento más abundante en el cuerpo humano y esencial en la respiración celular:', ans: 'Oxígeno (O)', opts: ['Carbono (C)', 'Hidrógeno (H)', 'Oxígeno (O)', 'Nitrógeno (N)'] }
+        ]
+      };
+
+      /* ======================================================================
+         SIMULADO OFICIAL DE 40 QUESTÕES (20 MC + 10 V/F + 10 COMPLETE)
+         ====================================================================== */
+      const SIMULADO_40Q = [
+        // --- 20 OPCIÓN MÚLTIPLE ---
+        { id: 1, type: 'mc', mod: 'carbo', tag: 'Carbohidratos • MC', q: '1. Según la localización del grupo carbonilo, la glucosa y la fructosa se clasifican respectivamente como:', opts: ['Cetosa y Aldosa', 'Aldosa y Cetosa', 'Aldehído y Cetona', 'Hexosa y Pentosa'], ans: 1, exp: 'Glucosa tem carbonilo na ponta (Aldosa) e Fructosa no carbono secundário (Cetosa). Atenção: a classificação é aldosa/cetosa, não aldeído/cetona!' },
+        { id: 2, type: 'mc', mod: 'carbo', tag: 'Carbohidratos • MC', q: '2. ¿Cuál es la diferencia fundamental entre una TRIOSA y un TRISACÁRIDO?', opts: ['No hay diferencia, son sinónimos', 'La triosa tiene 3 carbonos y el trisacárido tiene 3 unidades de azúcar', 'La triosa tiene 3 azúcares y el trisacárido tiene 3 carbonos', 'Ambos son polisacáridos insolubles'], ans: 1, exp: 'Triosa = monossacarídeo com 3 carbonos; Trisacárido = oligossacarídeo com 3 açúcares.' },
+        { id: 3, type: 'mc', mod: 'carbo', tag: 'Carbohidratos • MC', q: '3. ¿Cuál de los siguientes carbohidratos es INSOLUBLE en agua y no posee sabor dulce?', opts: ['Glucosa', 'Sacarosa', 'Maltosa', 'Celulosa'], ans: 3, exp: 'Todos os carboidratos são solúveis em água EXCETO os polisacáridos (celulosa, almidón, glucógeno, quitina).' },
+        { id: 4, type: 'mc', mod: 'carbo', tag: 'Carbohidratos • MC', q: '4. La unión de Glucosa + Galactosa mediante enlace glucosídico forma:', opts: ['Sacarosa', 'Maltosa', 'Lactosa', 'Almidón'], ans: 2, exp: 'Glucosa + Galactosa = Lactosa (digerida pela enzima lactasa).' },
+        { id: 5, type: 'mc', mod: 'lipidos', tag: 'Lípidos • MC', q: '5. A pesar de ser un grupo muy heterogéneo, todos los lípidos comparten dos características comunes:', opts: ['Son hidrofílicos y sintetizados desde glucosa', 'Son hidrofóbicos y biosintetizados a partir de Acetil-CoA', 'Son anfóteros y contienen nitrógeno', 'Son solubles en agua y producen 4 kcal/g'], ans: 1, exp: 'Hidrofóbicos + biossintetizados a partir de Acetil-CoA (Ciclo de Krebs).' },
+        { id: 6, type: 'mc', mod: 'lipidos', tag: 'Lípidos • MC', q: '6. Los cerebrósidos, globósidos y gangliósidos se clasifican como:', opts: ['Lípidos saponificables simples', 'Lípidos saponificables complejos (glucolípidos)', 'Lípidos insaponificables terpenos', 'Esteroides'], ans: 1, exp: 'São subtipos de glucolípidos, que pertencem aos saponificables complejos.' },
+        { id: 7, type: 'mc', mod: 'lipidos', tag: 'Lípidos • MC', q: '7. ¿Cuál es el intermediario terpenoide en la síntesis del colesterol y cómo se clasifica?', opts: ['Betacaroteno — Tetraterpeno', 'Escualeno — Triterpeno', 'Mentol — Monoterpeno', 'Fitol — Diterpeno'], ans: 1, exp: 'O escualeno (6 isoprenos) é um triterpeno intermediário na síntese de colesterol.' },
+        { id: 8, type: 'mc', mod: 'lipidos', tag: 'Lípidos • MC', q: '8. ¿Cuál es el criterio utilizado para clasificar los eicosanoides en prostaglandinas/tromboxanos vs. leucotrienos/lipoxinas?', opts: ['El número de unidades de isopreno', 'La enzima responsable de su síntesis (COX vs. LOX)', 'La solubilidad en agua', 'El número de anillos fusionados'], ans: 1, exp: 'COX gera prostaglandinas e tromboxanos; LOX gera leucotrienos e lipoxinas.' },
+        { id: 9, type: 'mc', mod: 'lipidos', tag: 'Lípidos • MC', q: '9. ¿Qué lipoproteína transporta el exceso de colesterol desde los tejidos extrahepáticos hacia el hígado para formar sales biliares?', opts: ['Quilomicrones', 'VLDL', 'LDL', 'HDL'], ans: 3, exp: 'A HDL faz o transporte reverso do excesso de colesterol até o fígado.' },
+        { id: 10, type: 'mc', mod: 'lipidos', tag: 'Lípidos • MC', q: '10. ¿Cuáles son los productos resultantes de la acción de la Fosfolipasa A2 sobre el glicerofosfolípido?', opts: ['Colesterol libre + ácido graso', 'Lisofosfolípido + ácido graso', '1-MAG + glicerol', 'Ácido cólico + acetil-CoA'], ans: 1, exp: 'A fosfolipasa A2 (pâncreas) hidrolisa glicerofosfolípido em lisofosfolípido + ácido graso.' },
+        { id: 11, type: 'mc', mod: 'vitaminas', tag: 'Vitaminas • MC', q: '11. Respecto a las vitaminas liposolubles, asocie correctamente los nombres químicos de A, D, E y K:', opts: ['Retinol, Calciferol, Tocoferol, Filoquinona', 'Tiamina, Riboflavina, Niacina, Piridoxina', 'Calciferol, Retinol, Filoquinona, Tocoferol', 'Ácido ascórbico, Retinol, Cobalamina, Folato'], ans: 0, exp: 'A = Retinol | D = Calciferol | E = Tocoferol | K = Filoquinona.' },
+        { id: 12, type: 'mc', mod: 'vitaminas', tag: 'Vitaminas • MC', q: '12. ¿Cuál es la forma biológicamente activa de la vitamina D y dónde se produce finalmente?', opts: ['Calcidiol en el hígado', 'Calcitriol en los riñones', 'Alfa-tocoferol en tejido adiposo', 'Hidroquinona en el intestino'], ans: 1, exp: 'O calcitriol é ativado nos rins (por isso insuficiência renal causa déficit de Vit. D).' },
+        { id: 13, type: 'mc', mod: 'vitaminas', tag: 'Vitaminas • MC', q: '13. La enfermedad de las 3D (Diarrea, Dermatitis y Demencia — Pelagra) se debe a la deficiencia de:', opts: ['Tiamina (B1)', 'Riboflavina (B2)', 'Niacina (B3)', 'Ácido Fólico (B9)'], ans: 2, exp: 'Déficit de Niacina (B3 — coenzimas NAD/NADP) causa Pelagra.' },
+        { id: 14, type: 'mc', mod: 'vitaminas', tag: 'Vitaminas • MC', q: '14. ¿Cuál vitamina hidrosoluble exige Factor Intrínseco para su absorción y contiene Cobalto (Co) en su centro?', opts: ['Ácido Fólico (B9)', 'Cobalamina (B12)', 'Piridoxina (B6)', 'Ácido Ascórbico (C)'], ans: 1, exp: 'A Vitamina B12 (Cobalamina) contém Co e depende do Fator Intrínseco gástrico.' },
+        { id: 15, type: 'mc', mod: 'enzimas', tag: 'Enzimas • MC', q: '15. Las enzimas aceleran las reacciones químicas porque:', opts: ['Aumentan la energía de activación', 'Disminuyen la energía de activación sin consumirse', 'Se consumen completamente formando el producto', 'Modifican el equilibrio químico'], ans: 1, exp: 'Reduzem a barreira de Energia de Ativação (Ea) e saem intactas no final.' },
+        { id: 16, type: 'mc', mod: 'enzimas', tag: 'Enzimas • MC', q: '16. El modelo enzimático de Koshland (Encaje Inducido) se relaciona directamente con:', opts: ['Especificidad absoluta sin cambio geométrico', 'Especificidad relativa con cambio conformacional del sitio activo', 'Inhibición irreversible por AAS', 'Desnaturalización por frío'], ans: 1, exp: 'Koshland (Encaje Inducido) = especificidade relativa; Fischer (Llave-Cerradura) = absoluta.' },
+        { id: 17, type: 'mc', mod: 'enzimas', tag: 'Enzimas • MC', q: '17. Las enzimas que catalizan reacciones de hidrólisis (quiebre) SIN presencia de agua se clasifican como:', opts: ['Hidrolasas', 'Liasas', 'Ligasas', 'Transferasas'], ans: 1, exp: 'Com água = Hidrolasas; Sem água e sem oxidação = Liasas.' },
+        { id: 18, type: 'mc', mod: 'proteinas', tag: 'Proteínas • MC', q: '18. ¿Qué propiedad de las proteínas se pierde principalmente durante el proceso de desnaturalización?', opts: ['Especificidad primaria', 'Solubilidad', 'Carácter anfótero de los aminoácidos', 'Enlace peptídico'], ans: 1, exp: 'Ao desnaturar (calor/pH), a proteína perde 3ª/4ª e perde solubilidade, formando precipitados.' },
+        { id: 19, type: 'mc', mod: 'proteinas', tag: 'Proteínas • MC', q: '19. Los iminoácidos se caracterizan por presentar en su cadena lateral un anillo denominado:', opts: ['Anillo de benceno', 'Anillo pirrolidínico', 'Anillo de tiazol', 'Anillo de flavina'], ans: 1, exp: 'Iminoácidos (Prolina) possuem anel pirrolidínico.' },
+        { id: 20, type: 'mc', mod: 'bioelementos', tag: 'Bioelementos • MC', q: '20. ¿Cuál es el orden creciente correcto de los 5 niveles de organización de Wang y Col. (1992)?', opts: ['Molecular → Atómico → Celular → Tisular → Corporal', 'Atómico → Molecular → Celular → Tisular → Corporal', 'Atómico → Celular → Molecular → Corporal → Tisular', 'Celular → Tisular → Atómico → Molecular → Corporal'], ans: 1, exp: 'Ordem exata de Wang (1992): Atômico → Molecular → Celular → Tisular → Corporal.' },
+
+        // --- 10 VERDADERO O FALSO ---
+        { id: 21, type: 'vf', mod: 'carbo', tag: 'Carbohidratos • V/F', q: '21. [V/F] La clasificación de los monosacáridos según el grupo carbonilo es en aldehídos y cetonas.', opts: ['Verdadero', 'Falso porque: se clasifican en aldosas y cetosas (aldehído/cetona son funciones orgánicas)', 'Falso porque: se clasifican en triosas y hexosas'], ans: 1, exp: 'Falso! A classificação de carboidratos é aldosa ou cetosa.' },
+        { id: 22, type: 'vf', mod: 'lipidos', tag: 'Lípidos • V/F', q: '22. [V/F] Los ácidos grasos poliinsaturados incrementan la absorción de la vitamina E.', opts: ['Verdadero', 'Falso porque: los ácidos grasos poliinsaturados INHIBEN su absorción (los TAG de cadena media la incrementan)', 'Falso porque: la vitamina E es hidrosoluble'], ans: 1, exp: 'Falso! Ácidos graxos poli-insaturados inibem a absorção da Vitamina E; TAG de cadeia média aumentam.' },
+        { id: 23, type: 'vf', mod: 'lipidos', tag: 'Lípidos • V/F', q: '23. [V/F] Los fosfolípidos son compuestos anfóteros porque tienen cabeza polar y cola apolar.', opts: ['Verdadero', 'Falso porque: son ANFIPÁTICOS (las proteínas son anfóteras)', 'Falso porque: son totalmente hidrofílicos'], ans: 1, exp: 'Falso! Lípidos = anfipáticos; Proteínas = anfóteras.' },
+        { id: 24, type: 'vf', mod: 'vitaminas', tag: 'Vitaminas • V/F', q: '24. [V/F] La vitamina K actúa como coenzima de carboxilasas activando el aminoácido GLA para los factores de coagulación II, VII, IX y X.', opts: ['Verdadero', 'Falso porque: actúa en reacciones de hidroxilación del colágeno', 'Falso porque: es una vitamina hidrosoluble'], ans: 0, exp: 'Verdadeiro! Vitamina K (KH₂) ativa carboxilasas → GLA → protrombina, VII, IX, X e osteocalcina.' },
+        { id: 25, type: 'vf', mod: 'vitaminas', tag: 'Vitaminas • V/F', q: '25. [V/F] La vitamina C es termoestable y pertenece al complejo B.', opts: ['Verdadero', 'Falso porque: es termolábil y es la única hidrosoluble fuera del complejo B', 'Falso porque: es liposoluble'], ans: 1, exp: 'Falso! Vitamina C é termolábil (destruída pelo calor) e é a única hidrossolúvel fora do complexo B.' },
+        { id: 26, type: 'vf', mod: 'enzimas', tag: 'Enzimas • V/F', q: '26. [V/F] A temperaturas muy bajas las enzimas quedan inactivas debido a la desnaturalización.', opts: ['Verdadero', 'Falso porque: a temperaturas bajas quedan inactivas por falta de energía de activación (la desnaturalización ocurre en calor excesivo)', 'Falso porque: a temperaturas bajas alcanzan su máximo catalítico'], ans: 1, exp: 'Falso! Frio = falta de energia de ativação; Calor excessivo = desnaturação.' },
+        { id: 27, type: 'vf', mod: 'enzimas', tag: 'Enzimas • V/F', q: '27. [V/F] En la saturación enzimática, la velocidad de formación del complejo ES es igual a la velocidad de separación de E + P.', opts: ['Verdadero', 'Falso porque: la velocidad sigue aumentando infinitamente', 'Falso porque: la enzima se destruye'], ans: 0, exp: 'Verdadeiro! Definição exata de saturação enzimática.' },
+        { id: 28, type: 'vf', mod: 'proteinas', tag: 'Proteínas • V/F', q: '28. [V/F] En la estructura secundaria de las proteínas el enlace característico es el enlace peptídico.', opts: ['Verdadero', 'Falso porque: el enlace característico de la estructura secundaria es el puente/enlace de hidrógeno', 'Falso porque: son solo puentes de disulfuro'], ans: 1, exp: 'Falso! Peptídico é na 1ª; Pontes de hidrogênio na 2ª (alfa-hélice e lâmina beta).' },
+        { id: 29, type: 'vf', mod: 'proteinas', tag: 'Proteínas • V/F', q: '29. [V/F] En las proteínas globulares solubles en agua, los grupos hidrófobos quedan hacia afuera y los hidrófilos hacia adentro.', opts: ['Verdadero', 'Falso porque: los grupos hidrófobos quedan hacia ADENTRO y los hidrófilos hacia AFUERA', 'Falso porque: las globulares son insolubles en agua'], ans: 1, exp: 'Falso! Para ser solúvel em água, a parte hidrófila fica por fora e a hidrófoba escondida por dentro.' },
+        { id: 30, type: 'vf', mod: 'bioelementos', tag: 'Bioelementos • V/F', q: '30. [V/F] El hierro (Fe) es un oligoelemento cuya deficiencia provoca anemia ferropénica.', opts: ['Verdadero', 'Falso porque: el hierro es un bioelemento primario', 'Falso porque: causa bocio'], ans: 0, exp: 'Verdadeiro! Ferro é oligoelemento essencial na hemoglobina.' },
+
+        // --- 10 COMPLETE / RESPUESTA CORTA ---
+        { id: 31, type: 'comp', mod: 'carbo', tag: 'Carbohidratos • Complete', q: '31. Polisacárido de reserva energética almacenado en el hígado y músculo esquelético humano:', ansText: 'Glucógeno', exp: 'O glicogênio armazena glicose nos animais evitando problemas osmóticos.' },
+        { id: 32, type: 'comp', mod: 'lipidos', tag: 'Lípidos • Complete', q: '32. Esqueleto fundamental de 4 anillos fusionados característico de todos los esteroides:', ansText: 'Ciclopentanoperhidrofenantreno', exp: 'Presente no colesterol, hormônios sexuais, ácidos biliares e anabolizantes.' },
+        { id: 33, type: 'comp', mod: 'lipidos', tag: 'Lípidos • Complete', q: '33. Reacción química que une 1 glicerol con 3 ácidos grasos formando un triglicérido:', ansText: 'Reacción de esterificación', exp: 'Glicerol (álcool) + 3 ácidos graxos → triglicerídeo.' },
+        { id: 34, type: 'comp', mod: 'vitaminas', tag: 'Vitaminas • Complete', q: '34. Nombre de la enzima inhibida por el fármaco Warfarina, impidiendo la activación de la vitamina K:', ansText: 'Reductasa (vitamina K reductasa)', exp: 'Bloqueia a conversão para hidroquinona (KH₂).' },
+        { id: 35, type: 'comp', mod: 'vitaminas', tag: 'Vitaminas • Complete', q: '35. Nombre de las dos flavocoenzimas activas derivadas de la vitamina B2 (Riboflavina):', ansText: 'FAD y FMN', exp: 'Participam de reações redox celulares.' },
+        { id: 36, type: 'comp', mod: 'enzimas', tag: 'Enzimas • Complete', q: '36. Unión de una apoenzima (inactiva) con un cofactor o coenzima formando la enzima activa:', ansText: 'Holoenzima', exp: 'Apoenzima + Cofactor (inorgânico) ou Coenzima (orgânica) = Holoenzima.' },
+        { id: 37, type: 'comp', mod: 'enzimas', tag: 'Enzimas • Complete', q: '37. Ecuación fundamental que describe el mecanismo de acción enzimática:', ansText: 'E + S → ES → E + P', exp: 'Atenção ao sinal "+" em E + P: a enzima é liberada intacta separada do produto.' },
+        { id: 38, type: 'comp', mod: 'proteinas', tag: 'Proteínas • Complete', q: '38. Patología por deficiencia proteica caracterizada por edema (fóvea), descamación de la piel y "cara de luna":', ansText: 'Kwashiorkor', exp: 'Dieta nula em proteínas (nunca escreva "barriga d\'água").' },
+        { id: 39, type: 'comp', mod: 'proteinas', tag: 'Proteínas • Complete', q: '39. Único aminoácido que NO presenta actividad óptica por carecer de carbono quiral:', ansText: 'Glicina', exp: 'Sua cadeia lateral R é um átomo de hidrogênio.' },
+        { id: 40, type: 'comp', mod: 'bioelementos', tag: 'Bioelementos • Complete', q: '40. Los dos aminoácidos azufrados que contienen el bioelemento primario Azufre (S):', ansText: 'Cisteína y Metionina', exp: 'Relação clássica cobrada entre Bioelementos e Aminoácidos.' }
+      ];
+
+      /* ======================================================================
+         MÓDULO A: AUTH, TEMA, ATUALIZAR, MODAL COMPARTILHAR, BUSCA E PROGRESSO
+         ====================================================================== */
+      function initCoreUI() {
+        const THEME_KEY = 'gazeta_bioq_theme_v1';
+        const btnTheme = document.getElementById('btnThemeToggle');
+        function applyTheme(dark) {
+          document.body.classList.toggle('dark-mode', dark);
+          if (btnTheme) btnTheme.textContent = dark ? '☀️ Papel Sépia' : '🌙 Modo Noturno';
+        }
+        let isDark = false;
+        try { isDark = localStorage.getItem(THEME_KEY) === 'dark'; } catch (e) {}
+        applyTheme(isDark);
+        if (btnTheme) btnTheme.addEventListener('click', () => {
+          const nd = !document.body.classList.contains('dark-mode');
+          applyTheme(nd);
+          try { localStorage.setItem(THEME_KEY, nd ? 'dark' : 'sepia'); } catch (e) {}
+        });
+
+        const btnRef = document.getElementById('btnRefreshEdition');
+        if (btnRef) btnRef.addEventListener('click', () => {
+          if (window.location.protocol.startsWith('http')) {
+            const u = new URL(window.location.href); u.searchParams.set('v', String(Date.now())); window.location.href = u.toString();
+          } else window.location.reload();
+        });
+        document.getElementById('btnPrintPdf').addEventListener('click', () => window.print());
+        document.getElementById('btnPegMode').addEventListener('click', function () {
+          document.body.classList.toggle('peg-mode'); this.classList.toggle('active');
+        });
+
+        // Auth
+        const AUTH_KEY = 'gazeta_bioq_auth_v1';
+        const lockOv = document.getElementById('lockOverlay');
+        const lockIn = document.getElementById('lockInput');
+        const lockErr = document.getElementById('lockErr');
+        document.getElementById('displayPass').textContent = SENHA_TURMA;
+        function checkAuth() {
+          let ok = false; try { ok = localStorage.getItem(AUTH_KEY) === SENHA_TURMA; } catch (e) {}
+          lockOv.classList.toggle('hidden', ok);
+        }
+        function tryUnlock() {
+          if ((lockIn.value || '').trim().toUpperCase() === SENHA_TURMA.toUpperCase()) {
+            try { localStorage.setItem(AUTH_KEY, SENHA_TURMA); } catch (e) {}
+            lockErr.textContent = ''; lockIn.value = ''; lockOv.classList.add('hidden');
+          } else lockErr.textContent = 'Código incorreto. Tente novamente.';
+        }
+        document.getElementById('lockBtn').addEventListener('click', tryUnlock);
+        lockIn.addEventListener('keydown', (e) => { if (e.key === 'Enter') tryUnlock(); });
+        document.getElementById('btnLockApp').addEventListener('click', () => {
+          try { localStorage.removeItem(AUTH_KEY); } catch (e) {}
+          lockOv.classList.remove('hidden'); lockIn.focus();
+        });
+        checkAuth();
+
+        // Modal Share
+        const shareModal = document.getElementById('shareModal');
+        const copyFb = document.getElementById('copyFeedback');
+        document.getElementById('btnOpenShare').addEventListener('click', () => { copyFb.textContent = ''; shareModal.classList.add('open'); });
+        document.getElementById('closeShareModal').addEventListener('click', () => shareModal.classList.remove('open'));
+        shareModal.addEventListener('click', (e) => { if (e.target === shareModal) shareModal.classList.remove('open'); });
+        function copySafe(txt, msg) {
+          const ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); copyFb.textContent = msg; } catch (e) { copyFb.textContent = 'Código: ' + SENHA_TURMA; }
+          document.body.removeChild(ta);
+        }
+        document.getElementById('btnCopyPass').addEventListener('click', () => copySafe(`A Gazeta da Bioquímica (Ed. 1.0) — Link: ${window.location.href} | Código: ${SENHA_TURMA}`, '✔ Link e senha copiados!'));
+        document.getElementById('btnCopyWpp').addEventListener('click', () => copySafe(`🧬 *A Gazeta da Bioquímica — Ed. 1.0 (Prova Final)*\n\nCarbohidratos, Lípidos, Vitaminas, Enzimas, Proteínas & Bioelementos + 5 Mini-Jogos + Simulado 40Q!\n\n🔗 Acesse: ${window.location.href}\n🔑 Código: *${SENHA_TURMA}*`, '✔ Convite copiado para o WhatsApp!'));
+
+        // Progresso de módulos
+        const PROG_KEY = 'gazeta_bioq_prog_v1';
+        const checks = Array.from(document.querySelectorAll('.mod-check'));
+        function syncProg() {
+          const done = checks.filter((c) => c.checked).length;
+          const pct = Math.round((done / checks.length) * 100);
+          document.getElementById('progressText').textContent = `${done}/${checks.length} módulos (${pct}%)`;
+          document.getElementById('progressFill').style.width = `${pct}%`;
+          const st = {}; checks.forEach((c) => (st[c.dataset.mod] = c.checked));
+          try { localStorage.setItem(PROG_KEY, JSON.stringify(st)); } catch (e) {}
+        }
+        try {
+          const sv = JSON.parse(localStorage.getItem(PROG_KEY) || '{}');
+          checks.forEach((c) => (c.checked = Boolean(sv[c.dataset.mod])));
+        } catch (e) {}
+        checks.forEach((c) => c.addEventListener('change', syncProg));
+        syncProg();
+
+        // Busca instantânea
+        const sIn = document.getElementById('searchInput'), sCnt = document.getElementById('searchCount');
+        let sTimer;
+        function clearHL() {
+          document.querySelectorAll('mark.search-hl').forEach((m) => { const p = m.parentNode; p.replaceChild(document.createTextNode(m.textContent), m); p.normalize(); });
+        }
+        sIn.addEventListener('input', () => {
+          clearTimeout(sTimer);
+          sTimer = setTimeout(() => {
+            clearHL(); const term = sIn.value.trim();
+            if (term.length < 2) { sCnt.textContent = ''; return; }
+            const rx = new RegExp(`(${term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+            let count = 0, first = null;
+            document.querySelectorAll('.card').forEach((card) => {
+              const w = document.createTreeWalker(card, NodeFilter.SHOW_TEXT);
+              const nodes = []; while (w.nextNode()) if (w.currentNode.nodeValue.trim()) nodes.push(w.currentNode);
+              nodes.forEach((n) => {
+                if (rx.test(n.nodeValue)) {
+                  const f = document.createDocumentFragment();
+                  n.nodeValue.split(rx).forEach((p) => {
+                    if (p.toLowerCase() === term.toLowerCase()) {
+                      const mk = document.createElement('mark'); mk.className = 'search-hl'; mk.textContent = p;
+                      f.appendChild(mk); count++; if (!first) first = mk;
+                    } else f.appendChild(document.createTextNode(p));
+                  });
+                  n.parentNode.replaceChild(f, n);
+                }
+              });
+            });
+            sCnt.textContent = count > 0 ? `${count}x` : '0';
+            if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }, 250);
+        });
+      }
+
+      /* ======================================================================
+         MÓDULO B: WIDGETS INLINE DOS 6 CADERNOS
+         ====================================================================== */
+      function initModuleWidgets() {
+        // 1A: Disacáridos
+        const disacOut = document.getElementById('disacOut');
+        function showDisac(k) {
+          const d = DATA_CARBO.disac[k];
+          disacOut.innerHTML = `<div style="font-weight:700; color:var(--emerald); font-size:1rem;">${d.nome}</div><div class="mono" style="margin:5px 0; display:inline-block;">${d.formula} (${d.link})</div><p style="margin-bottom:0; font-size:0.85rem;">${d.obs}</p>`;
+        }
+        document.querySelectorAll('#disacBtns .pill-btn').forEach((b) => b.addEventListener('click', () => {
+          document.querySelectorAll('#disacBtns .pill-btn').forEach((x) => x.classList.remove('active'));
+          b.classList.add('active'); showDisac(b.dataset.disac);
+        }));
+        showDisac('sacarosa');
+
+        // 1B: Aldosa vs Cetosa
+        const monoOut = document.getElementById('monoOut');
+        function showMono(k) {
+          const m = DATA_CARBO.monos[k];
+          let chain = '';
+          for (let i = 1; i <= m.c; i++) {
+            const isCO = (m.clsPos === 'Aldosa' && i === 1) || (m.clsPos === 'Cetosa' && i === 2);
+            chain += `<span style="display:inline-block; padding:3px 7px; margin:2px; border-radius:6px; font-family:var(--font-mono); font-size:0.78rem; font-weight:700; background:${isCO ? 'var(--terracotta)' : 'var(--bg-subtle)'}; color:${isCO ? '#fbf6eb' : 'var(--text-main)'};">C${i}${isCO ? '=O' : ''}</span>`;
+          }
+          monoOut.innerHTML = `<div style="margin-bottom:6px;">${chain}</div><div><strong>${m.nome}</strong> (<span class="mono">${m.formula}</span>) → <span class="es">${m.clsPos}</span> + <span class="es">${m.clsC}</span></div><div style="font-size:0.83rem; color:var(--text-muted); margin-top:4px;">Carbonilo em: <strong>${m.pos}</strong>. ${m.tip}</div>`;
+        }
+        document.querySelectorAll('#monoBtns .pill-btn').forEach((b) => b.addEventListener('click', () => {
+          document.querySelectorAll('#monoBtns .pill-btn').forEach((x) => x.classList.remove('active'));
+          b.classList.add('active'); showMono(b.dataset.mono);
+        }));
+        showMono('triosa');
+
+        // 2A: Terpenos
+        const terpOut = document.getElementById('terpOut');
+        function showTerp(k) {
+          const t = DATA_LIPIDOS.terpenos[k];
+          terpOut.innerHTML = `<div style="font-weight:700; color:var(--emerald);">${t.nome}</div><div style="margin:4px 0;"><strong>Exemplos:</strong> <span class="es">${t.ex}</span></div><div><strong>Função:</strong> ${t.func}</div><div style="font-size:0.83rem; color:var(--terracotta); margin-top:4px;"><strong>Dica:</strong> ${t.obs}</div>`;
+        }
+        document.querySelectorAll('#terpBtns .pill-btn').forEach((b) => b.addEventListener('click', () => {
+          document.querySelectorAll('#terpBtns .pill-btn').forEach((x) => x.classList.remove('active'));
+          b.classList.add('active'); showTerp(b.dataset.terp);
+        }));
+        showTerp('2');
+
+        // 2B: Eicosanoides
+        const eicoOut = document.getElementById('eicoOut');
+        function showEico(k) {
+          const e = DATA_LIPIDOS.eicosanoides[k];
+          eicoOut.innerHTML = `<div style="font-weight:700; color:var(--emerald);">${e.enz}</div><div style="margin:4px 0;"><strong>Derivados:</strong> <span class="es">${e.deriv}</span></div><p style="margin-bottom:0; font-size:0.85rem;">${e.acao}</p>`;
+        }
+        document.querySelectorAll('#eicoBtns .pill-btn').forEach((b) => b.addEventListener('click', () => {
+          document.querySelectorAll('#eicoBtns .pill-btn').forEach((x) => x.classList.remove('active'));
+          b.classList.add('active'); showEico(b.dataset.eico);
+        }));
+        showEico('cox');
+
+        // 2C: Lipoproteínas & Digestão
+        const lipoOut = document.getElementById('lipoOut');
+        function showLipo(k) {
+          const l = DATA_LIPIDOS.lipoproteinas[k];
+          lipoOut.innerHTML = `<div style="font-weight:700; color:var(--terracotta); font-size:1rem;">${l.nome}</div><div style="margin:6px 0; font-family:var(--font-mono); font-size:0.82rem;">📍 ${l.origem} ➔ <strong>[${l.pass}]</strong> ➔ 🏁 ${l.dest}</div><p style="margin-bottom:0; font-size:0.85rem;">${l.clin}</p>`;
+        }
+        document.querySelectorAll('#lipoBtns .pill-btn').forEach((b) => b.addEventListener('click', () => {
+          document.querySelectorAll('#lipoBtns .pill-btn').forEach((x) => x.classList.remove('active'));
+          b.classList.add('active'); showLipo(b.dataset.lipo);
+        }));
+        showLipo('quilo');
+
+        const digOut = document.getElementById('digOut');
+        function showDig(k) {
+          const d = DATA_LIPIDOS.digestao[k];
+          digOut.innerHTML = `<div><strong>Órgão:</strong> <span style="color:var(--terracotta); font-weight:700;">${d.org}</span></div><div style="margin:4px 0;"><strong>Ação:</strong> <span class="mono">${d.sub}</span> ➔ <span class="mono">${d.prod}</span></div><div style="font-size:0.83rem; color:var(--text-muted);">${d.obs}</div>`;
+        }
+        document.querySelectorAll('#digBtns .pill-btn').forEach((b) => b.addEventListener('click', () => {
+          document.querySelectorAll('#digBtns .pill-btn').forEach((x) => x.classList.remove('active'));
+          b.classList.add('active'); showDig(b.dataset.dig);
+        }));
+        showDig('lipasa');
+
+        // 3: Vitaminas
+        const lipoBox = document.getElementById('vitLipoBtns'), hidroBox = document.getElementById('vitHidroBtns');
+        const vitOut = document.getElementById('vitOut'), vitTbody = document.getElementById('vitSummaryBody');
+        function showVit(id) {
+          const v = DATA_VITAMINAS.find((x) => x.id === id);
+          document.querySelectorAll('.vit-chip').forEach((c) => c.classList.toggle('active', c.dataset.vid === id));
+          vitOut.innerHTML = `
+            <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+              <strong style="font-size:1.08rem; color:var(--emerald);">Vitamina ${v.id} — <span class="es">${v.quim}</span></strong>
+              <span class="mono">${v.sol}</span>
+            </div>
+            <div style="margin-bottom:5px;"><strong>Forma Ativa / Coenzima:</strong> <span style="color:var(--emerald); font-weight:700;">${v.ativa}</span></div>
+            <div style="margin-bottom:5px; font-size:0.88rem;"><strong>Mecanismo / Estrutura:</strong> ${v.mec}</div>
+            <div style="margin-bottom:5px; font-size:0.88rem;"><strong>Deficiência:</strong> <span style="color:var(--terracotta); font-weight:700;">${v.def}</span></div>
+            <div style="font-size:0.85rem; color:var(--text-muted);"><strong>Hipervitaminose / Fármacos &amp; Riscos:</strong> ${v.hiper}</div>
+          `;
+        }
+        DATA_VITAMINAS.forEach((v) => {
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = `vit-chip ${v.grp}`; b.dataset.vid = v.id; b.textContent = `Vit. ${v.id}`;
+          b.addEventListener('click', () => showVit(v.id));
+          (v.grp === 'lipo' ? lipoBox : hidroBox).appendChild(b);
+
+          const tr = document.createElement('tr');
+          tr.innerHTML = `<td><strong>Vit. ${v.id}</strong> (${v.grp === 'lipo' ? 'Lipo' : 'Hidro'})</td><td><span class="es">${v.quim}</span></td><td><strong>${v.ativa}</strong></td><td>${v.def}</td>`;
+          vitTbody.appendChild(tr);
+        });
+        showVit('A');
+
+        // 4A: Enzimas Modelos & Ea
+        const enzModelOut = document.getElementById('enzModelOut');
+        function showEnzModel(k) {
+          if (k === 'fischer') {
+            enzModelOut.innerHTML = `<div class="grid-2" style="align-items:center;"><svg viewBox="0 0 260 110" style="width:100%; background:var(--svg-bg); border-radius:8px; border:1px solid var(--border-editorial);"><path d="M20 20 H110 V45 L90 55 L110 65 V90 H20 Z" fill="var(--emerald)" opacity="0.85"/><path d="M135 35 H220 V75 H135 L115 55 Z" fill="var(--amber)"/><text x="58" y="60" fill="#fff" font-size="11" font-weight="bold">Enzima</text><text x="155" y="60" fill="#fff" font-size="11" font-weight="bold">Sustrato</text></svg><div><strong>🔑 Modelo Llave-Cerradura (Fischer):</strong> encaixe rígido e perfeito sem mudança na geometria do sítio ativo. Relacionado à <strong><span class="es">Especificidad Absoluta</span></strong> (apenas um substrato).</div></div>`;
+          } else if (k === 'koshland') {
+            enzModelOut.innerHTML = `<div class="grid-2" style="align-items:center;"><svg viewBox="0 0 260 110" style="width:100%; background:var(--svg-bg); border-radius:8px; border:1px solid var(--border-editorial);"><path d="M20 20 H105 Q125 55 105 90 H20 Z" fill="var(--navy)" opacity="0.85"/><circle cx="170" cy="55" r="24" fill="var(--terracotta)"/><text x="40" y="60" fill="#fff" font-size="10.5" font-weight="bold">Sitio flexible</text><text x="150" y="59" fill="#fff" font-size="10" font-weight="bold">Sustrato</text></svg><div><strong>🧤 Modelo Encaje Inducido (Koshland):</strong> o sítio ativo <strong>molda sua geometria</strong> ao receber o substrato. Relacionado à <strong><span class="es">Especificidad Relativa</span></strong> (grupo de substratos).</div></div>`;
+          } else if (k === 'anab') {
+            enzModelOut.innerHTML = `<strong>➕ Anabolismo (Endotérmico):</strong> 2 ou mais substratos pequenos → <strong>1 produto maior</strong> (consome energia).<br/><strong>➖ Catabolismo (Exotérmico / Exergónico):</strong> 1 substrato grande → <strong>2 ou mais produtos menores</strong> (libera energia ao romper ligações).`;
+          } else {
+            enzModelOut.innerHTML = `<div class="grid-2" style="align-items:center;"><svg viewBox="0 0 280 120" style="width:100%; background:var(--svg-bg); border-radius:8px; border:1px solid var(--border-editorial);"><line x1="25" y1="100" x2="265" y2="100" stroke="var(--text-muted)"/><line x1="25" y1="15" x2="25" y2="100" stroke="var(--text-muted)"/><path d="M30 70 Q130 -15 245 90" fill="none" stroke="var(--terracotta)" stroke-width="2.5" stroke-dasharray="5 3"/><path d="M30 70 Q130 35 245 90" fill="none" stroke="var(--emerald)" stroke-width="3"/><text x="112" y="22" font-size="9.5" font-weight="bold" fill="var(--terracotta)">Sin enzima (Ea alta)</text><text x="115" y="62" font-size="9.5" font-weight="bold" fill="var(--emerald)">Con enzima (Ea baja)</text></svg><div><strong>📉 Energia de Ativação (Ea):</strong> barreira energética mínima para iniciar a reação. A enzima <strong>diminui a Ea</strong>, tornando a reação muito mais rápida sem alterar os reagentes ou produtos.</div></div>`;
+          }
+        }
+        document.querySelectorAll('#enzModelBtns .pill-btn').forEach((b) => b.addEventListener('click', () => {
+          document.querySelectorAll('#enzModelBtns .pill-btn').forEach((x) => x.classList.remove('active'));
+          b.classList.add('active'); showEnzModel(b.dataset.em);
+        }));
+        showEnzModel('fischer');
+
+        // 4B: 6 Classes, Inibição e Sliders
+        const cBtns = document.getElementById('enzClassBtns'), cOut = document.getElementById('enzClassOut');
+        DATA_ENZIMAS.classes.forEach((c, idx) => {
+          const b = document.createElement('button'); b.type = 'button'; b.className = `pill-btn${idx === 0 ? ' active' : ''}`; b.textContent = c.nome;
+          b.addEventListener('click', () => {
+            cBtns.querySelectorAll('.pill-btn').forEach((x) => x.classList.remove('active'));
+            b.classList.add('active'); cOut.innerHTML = `<strong>${c.nome}:</strong> ${c.desc}`;
+          });
+          cBtns.appendChild(b);
+        });
+        cOut.innerHTML = `<strong>${DATA_ENZIMAS.classes[0].nome}:</strong> ${DATA_ENZIMAS.classes[0].desc}`;
+
+        const inibOut = document.getElementById('enzInibOut');
+        document.querySelectorAll('#enzInibBtns .pill-btn').forEach((b) => b.addEventListener('click', () => {
+          document.querySelectorAll('#enzInibBtns .pill-btn').forEach((x) => x.classList.remove('active'));
+          b.classList.add('active'); inibOut.innerHTML = DATA_ENZIMAS.inib[b.dataset.inib];
+        }));
+        inibOut.innerHTML = DATA_ENZIMAS.inib.comp;
+
+        const tSl = document.getElementById('tempSlider'), tVal = document.getElementById('tempVal'), tOut = document.getElementById('tempOut');
+        function updTemp() {
+          const v = parseInt(tSl.value, 10); tVal.textContent = `${v} °C`;
+          if (v < 20) tOut.innerHTML = `<strong style="color:var(--navy);">❄️ INATIVA POR FRIO:</strong> falta <strong>Energia de Ativação</strong> para choque das moléculas (NÃO é desnaturação!).`;
+          else if (v <= 42) tOut.innerHTML = `<strong style="color:var(--emerald);">✅ TEMPERATURA ÓTIMA:</strong> máxima ação catalítica!`;
+          else tOut.innerHTML = `<strong style="color:var(--terracotta);">🔥 DESNATURALIZADA PELO CALOR:</strong> perdeu a configuração do sítio ativo e a solubilidade!`;
+        }
+        tSl.addEventListener('input', updTemp); updTemp();
+
+        const sSl = document.getElementById('subSlider'), sVal = document.getElementById('subVal'), sOut = document.getElementById('subOut');
+        function updSub() {
+          const v = parseInt(sSl.value, 10); sVal.textContent = `${v}%`;
+          if (v < 80) sOut.innerHTML = `<strong>Velocidade crescente:</strong> [S] é diretamente proporcional à velocidade da reação.`;
+          else sOut.innerHTML = `<strong style="color:var(--terracotta);">🛑 PONTO DE SATURAÇÃO ENZIMÁTICA:</strong> todas as enzimas estão ocupadas; velocidade permanece <strong>constante</strong> (formação ES = separação E + P).`;
+        }
+        sSl.addEventListener('input', updSub); updSub();
+
+        // 5A, 5B, 5C: Proteínas & AA
+        const psOut = document.getElementById('protStructOut');
+        document.querySelectorAll('#protStructBtns .pill-btn').forEach((b) => b.addEventListener('click', () => {
+          document.querySelectorAll('#protStructBtns .pill-btn').forEach((x) => x.classList.remove('active'));
+          b.classList.add('active'); psOut.innerHTML = DATA_PROTEINAS.structs[b.dataset.ps];
+        }));
+        psOut.innerHTML = DATA_PROTEINAS.structs['1'];
+
+        const aaBox = document.getElementById('aaRBtns'), aaOut = document.getElementById('aaROut');
+        DATA_PROTEINAS.gruposR.forEach((g, idx) => {
+          const b = document.createElement('button'); b.type = 'button'; b.className = `pill-btn${idx === 0 ? ' active' : ''}`; b.textContent = g.lbl;
+          b.addEventListener('click', () => {
+            aaBox.querySelectorAll('.pill-btn').forEach((x) => x.classList.remove('active'));
+            b.classList.add('active');
+            aaOut.innerHTML = `<div><strong>Classificação oficial:</strong> <span class="es">${g.cls}</span></div><div style="font-size:0.84rem; color:var(--text-muted); margin-top:4px;">${g.obs}</div>`;
+          });
+          aaBox.appendChild(b);
+        });
+        aaOut.innerHTML = `<div><strong>Classificação oficial:</strong> <span class="es">${DATA_PROTEINAS.gruposR[0].cls}</span></div><div style="font-size:0.84rem; color:var(--text-muted); margin-top:4px;">${DATA_PROTEINAS.gruposR[0].obs}</div>`;
+
+        const patOut = document.getElementById('patOut');
+        document.querySelectorAll('#patBtns .pill-btn').forEach((b) => b.addEventListener('click', () => {
+          document.querySelectorAll('#patBtns .pill-btn').forEach((x) => x.classList.remove('active'));
+          b.classList.add('active'); patOut.innerHTML = DATA_PROTEINAS.pat[b.dataset.pat];
+        }));
+        patOut.innerHTML = DATA_PROTEINAS.pat.marasmo;
+
+        // 6A: Bioelementos
+        const bioBtns = document.getElementById('bioElemBtns'), bioOut = document.getElementById('bioElemOut');
+        function renderBioList(filter) {
+          bioBtns.innerHTML = '';
+          const list = filter === 'all' ? DATA_BIOELEMENTOS : DATA_BIOELEMENTOS.filter((e) => e.cls === filter);
+          list.forEach((e, idx) => {
+            const b = document.createElement('button'); b.type = 'button'; b.className = `pill-btn${idx === 0 ? ' active' : ''}`;
+            b.textContent = `${e.sym} (${e.nome})`;
+            b.addEventListener('click', () => {
+              bioBtns.querySelectorAll('.pill-btn').forEach((x) => x.classList.remove('active'));
+              b.classList.add('active'); showBio(e);
+            });
+            bioBtns.appendChild(b);
+          });
+          if (list[0]) showBio(list[0]);
+        }
+        function showBio(e) {
+          const grpLbl = e.cls === 'primario' ? 'Bioelemento Primario (CHONPS)' : (e.cls === 'secundario' ? 'Bioelemento Secundario' : 'Oligoelemento');
+          bioOut.innerHTML = `<div><strong style="font-size:1.05rem; color:var(--emerald);">${e.sym} — ${e.nome}</strong> • <span class="mono">${grpLbl}</span></div><div style="font-size:0.84rem; margin:4px 0;"><strong>Porcentagem:</strong> ${e.pct}</div><div style="font-size:0.87rem;"><strong>Função:</strong> ${e.func}</div><div style="font-size:0.86rem; color:var(--terracotta); margin-top:4px;"><strong>Deficiência:</strong> ${e.def}</div>`;
+        }
+        document.querySelectorAll('#bioFilterBtns .pill-btn').forEach((b) => b.addEventListener('click', () => {
+          document.querySelectorAll('#bioFilterBtns .pill-btn').forEach((x) => x.classList.remove('active'));
+          b.classList.add('active'); renderBioList(b.dataset.bf);
+        }));
+        renderBioList('all');
+
+        // 6B: Ordem de Wang (1992)
+        const wangOrder = ['1. Nivel Atómico', '2. Nivel Molecular', '3. Nivel Celular', '4. Nivel Tisular', '5. Nivel Corporal'];
+        const wangBtns = document.getElementById('wangBtns'), wangOut = document.getElementById('wangOut');
+        let wangStep = 0;
+        function initWang() {
+          wangStep = 0; wangBtns.innerHTML = '';
+          const shuffled = [...wangOrder].sort(() => Math.random() - 0.5);
+          shuffled.forEach((lbl) => {
+            const b = document.createElement('button'); b.type = 'button'; b.className = 'pill-btn'; b.textContent = lbl.replace(/^\d+\.\s*/, '');
+            b.addEventListener('click', () => {
+              if (lbl === wangOrder[wangStep]) {
+                b.disabled = true; b.classList.add('active'); wangStep++;
+                if (wangStep === wangOrder.length) {
+                  wangOut.innerHTML = `<strong style="color:var(--emerald);">🎉 Perfeito! Ordem exata de Wang (1992) dominada!</strong> <button type="button" class="btn" id="btnWangAgain" style="margin-left:8px;">🔁 Repetir</button>`;
+                  document.getElementById('btnWangAgain').addEventListener('click', initWang);
+                } else {
+                  wangOut.innerHTML = `<strong style="color:var(--emerald);">✔ Correto!</strong> Próximo nível (${wangStep + 1}º de 5)...`;
+                }
+              } else {
+                wangOut.innerHTML = `<strong style="color:var(--terracotta);">✘ Ops!</strong> Essa não é a posição ${wangStep + 1}. Lembre: Atômico → Molecular → Celular → Tisular → Corporal.`;
+              }
+            });
+            wangBtns.appendChild(b);
+          });
+          wangOut.textContent = 'Clique no 1º nível (menor complexidade) para começar...';
+        }
+        initWang();
+      }
+
+      /* ======================================================================
+         MÓDULO C: ARENA DE 5 MINI-JOGOS BIOQUÍMICOS COM XP GLOBAL
+         ====================================================================== */
+      function initArenaGames() {
+        const XP_KEY = 'gazeta_bioq_xp_v1';
+        let xpState = { xp: 0, streak: 0, best: 0 };
+        try { xpState = Object.assign(xpState, JSON.parse(localStorage.getItem(XP_KEY) || '{}')); } catch (e) {}
+        function saveXp() {
+          try { localStorage.setItem(XP_KEY, JSON.stringify(xpState)); } catch (e) {}
+          document.getElementById('arenaXpPill').textContent = `⭐ ${xpState.xp} XP Total`;
+          document.getElementById('arenaStreakPill').textContent = `🔥 Combo: ${xpState.streak}`;
+          document.getElementById('arenaBestPill').textContent = `🏆 Recorde Combo: ${xpState.best}`;
+          document.getElementById('navXpBadge').textContent = `⭐ ${xpState.xp} XP`;
+        }
+        function addResult(ok) {
+          if (ok) { xpState.xp += 10 + Math.min(xpState.streak * 2, 20); xpState.streak++; if (xpState.streak > xpState.best) xpState.best = xpState.streak; }
+          else { xpState.streak = 0; }
+          saveXp();
+        }
+        document.getElementById('btnResetXp').addEventListener('click', () => { xpState = { xp: 0, streak: 0, best: 0 }; saveXp(); });
+        saveXp();
+
+        // Abas da Arena
+        document.querySelectorAll('[data-gtab]').forEach((b) => b.addEventListener('click', () => {
+          document.querySelectorAll('[data-gtab]').forEach((x) => x.classList.remove('active'));
+          document.querySelectorAll('#arena-jogos .tab-panel').forEach((p) => p.classList.remove('active'));
+          b.classList.add('active'); document.getElementById(b.dataset.gtab).classList.add('active');
+        }));
+
+        // Jogo 1: Radar Correto/Incorreto
+        let rIdx = 0;
+        function renderRadar() {
+          const item = GAMES_DATA.radar[rIdx % GAMES_DATA.radar.length];
+          const box = document.getElementById('g-radar');
+          box.innerHTML = `<div class="game-card"><div style="font-family:var(--font-mono); font-size:0.75rem; color:var(--terracotta); margin-bottom:6px;">AFIRMAÇÃO ${(rIdx % GAMES_DATA.radar.length) + 1} / ${GAMES_DATA.radar.length}</div><div class="game-prompt">"${item.stmt}"</div><div class="game-opts"><button type="button" class="game-opt-btn" data-val="true">✅ CORRETO (Verdadero)</button><button type="button" class="game-opt-btn" data-val="false">❌ INCORRETO (Falso)</button></div><div id="radarFb" style="margin-top:12px; display:none;"></div></div>`;
+          box.querySelectorAll('.game-opt-btn').forEach((btn) => btn.addEventListener('click', () => {
+            const chosen = btn.dataset.val === 'true', ok = chosen === item.ans;
+            addResult(ok);
+            box.querySelectorAll('.game-opt-btn').forEach((x) => (x.disabled = true));
+            btn.classList.add(ok ? 'correct' : 'wrong');
+            const fb = document.getElementById('radarFb');
+            fb.style.display = 'block';
+            fb.innerHTML = `<div class="box ${ok ? 'box-macete' : 'box-peg'}">${item.exp}</div><button type="button" class="btn" id="nextRadar" style="background:#24201b; color:#fbf6eb;">➡️ Próxima Afirmação</button>`;
+            document.getElementById('nextRadar').addEventListener('click', () => { rIdx++; renderRadar(); });
+          }));
+        }
+        renderRadar();
+
+        // Motor genérico para Jogos 2, 3, 4 e 5
+        function mountChoiceGame(panelId, list, labelPrefix) {
+          let idx = 0;
+          function draw() {
+            const it = list[idx % list.length];
+            const panel = document.getElementById(panelId);
+            const promptTxt = it.item ? `Classifique: <span class="es">${it.item}</span>` : it.pista;
+            panel.innerHTML = `<div class="game-card"><div style="font-family:var(--font-mono); font-size:0.75rem; color:var(--emerald); margin-bottom:6px;">${labelPrefix} ${(idx % list.length) + 1} / ${list.length}</div><div class="game-prompt">${promptTxt}</div><div class="game-opts">${it.opts.map((o) => `<button type="button" class="game-opt-btn" data-o="${o}">${o}</button>`).join('')}</div><div class="g-fb" style="margin-top:12px; display:none;"></div></div>`;
+            panel.querySelectorAll('.game-opt-btn').forEach((btn) => btn.addEventListener('click', () => {
+              const ok = btn.dataset.o === it.ans;
+              addResult(ok);
+              panel.querySelectorAll('.game-opt-btn').forEach((x) => { x.disabled = true; if (x.dataset.o === it.ans) x.classList.add('correct'); });
+              if (!ok) btn.classList.add('wrong');
+              const fb = panel.querySelector('.g-fb');
+              fb.style.display = 'block';
+              fb.innerHTML = `<div class="box ${ok ? 'box-macete' : 'box-peg'}">${ok ? '✔ Excelente! +XP' : `✘ Resposta oficial: <strong>${it.ans}</strong>`}</div><button type="button" class="btn g-next" style="background:#24201b; color:#fbf6eb;">➡️ Próximo Desafio</button>`;
+              fb.querySelector('.g-next').addEventListener('click', () => { idx++; draw(); });
+            }));
+          }
+          draw();
+        }
+        mountChoiceGame('g-class', GAMES_DATA.classif, 'CLASSIFICADOR TURBO');
+        mountChoiceGame('g-vit', GAMES_DATA.vit, 'PRONTO-SOCORRO VITAMINAS');
+        mountChoiceGame('g-enz', GAMES_DATA.enz, 'FÁBRICA DE ENZIMAS');
+        mountChoiceGame('g-bio', GAMES_DATA.bio, 'BIOELEMENTOS');
+      }
+
+      /* ======================================================================
+         MÓDULO D: SIMULADO OFICIAL 40Q & GERADOR DE QUIZ CRONOMETRADO
+         ====================================================================== */
+      function initSimuladoAndGenerator() {
+        // Sub-abas Simulado vs Gerador
+        document.querySelectorAll('[data-stab]').forEach((b) => b.addEventListener('click', () => {
+          document.querySelectorAll('[data-stab]').forEach((x) => x.classList.remove('active'));
+          document.querySelectorAll('#simulado-quiz .tab-panel').forEach((p) => p.classList.remove('active'));
+          b.classList.add('active'); document.getElementById(b.dataset.stab).classList.add('active');
+        }));
+
+        // --- SIMULADO 40Q ---
+        const SIM_KEY = 'gazeta_bioq_sim40_v1';
+        let simAns = {};
+        try { simAns = JSON.parse(localStorage.getItem(SIM_KEY) || '{}'); } catch (e) {}
+        let simOrder = [...SIMULADO_40Q], simFilter = 'all';
+        const simCont = document.getElementById('simContainer');
+
+        function saveSim() { try { localStorage.setItem(SIM_KEY, JSON.stringify(simAns)); } catch (e) {} }
+        function updSimStats() {
+          let ok = 0, err = 0;
+          SIMULADO_40Q.forEach((q) => {
+            const a = simAns[q.id];
+            if (a !== undefined) {
+              if (q.type === 'comp') { if (a === 'ok') ok++; else err++; }
+              else { if (a === q.ans) ok++; else err++; }
+            }
+          });
+          const done = ok + err, pct = done ? Math.round((ok / done) * 100) : 0;
+          document.getElementById('simOk').textContent = `✔ ${ok} Acertos`;
+          document.getElementById('simErr').textContent = `✘ ${err} Erros`;
+          document.getElementById('simPct').textContent = `${pct}% Aproveitamento`;
+          document.getElementById('simDone').textContent = `${done} / ${SIMULADO_40Q.length} Respondidas`;
+        }
+
+        function renderSim() {
+          updSimStats();
+          simCont.innerHTML = '';
+          const list = simOrder.filter((q) => {
+            if (simFilter === 'all') return true;
+            if (simFilter === 'mc' || simFilter === 'vf' || simFilter === 'comp') return q.type === simFilter;
+            if (simFilter === 'wrong') {
+              const a = simAns[q.id]; if (a === undefined) return false;
+              return q.type === 'comp' ? a !== 'ok' : a !== q.ans;
+            }
+            if (simFilter === 'unanswered') return simAns[q.id] === undefined;
+            return q.mod === simFilter;
+          });
+          if (!list.length) { simCont.innerHTML = '<div class="quiz-card" style="text-align:center; color:var(--text-muted);">Nenhuma questão neste filtro.</div>'; return; }
+
+          list.forEach((q) => {
+            const card = document.createElement('div'); card.className = 'quiz-card';
+            const a = simAns[q.id], done = a !== undefined;
+            if (q.type === 'comp') {
+              card.innerHTML = `
+                <div class="quiz-q"><span class="quiz-tag">${q.tag}</span>${q.q}</div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                  <button type="button" class="btn btn-rev" style="background:#24201b; color:#fbf6eb;">👁️ Revelar Resposta Oficial</button>
+                  <button type="button" class="btn btn-self-ok" style="display:${done ? 'inline-flex' : 'none'}; border-color:var(--emerald); color:var(--emerald);">✔ Acertei</button>
+                  <button type="button" class="btn btn-self-err" style="display:${done ? 'inline-flex' : 'none'}; border-color:var(--terracotta); color:var(--terracotta);">✘ Errei</button>
+                </div>
+                <div class="quiz-feedback" style="display:${done ? 'block' : 'none'};">
+                  <strong>Resposta Oficial:</strong> <span class="es">${q.ansText}</span><br/>${q.exp}
+                </div>
+              `;
+              const fb = card.querySelector('.quiz-feedback');
+              const bOk = card.querySelector('.btn-self-ok'), bErr = card.querySelector('.btn-self-err');
+              card.querySelector('.btn-rev').addEventListener('click', () => { fb.style.display = 'block'; bOk.style.display = 'inline-flex'; bErr.style.display = 'inline-flex'; });
+              bOk.addEventListener('click', () => { simAns[q.id] = 'ok'; saveSim(); updSimStats(); bOk.style.background = 'var(--emerald-bg)'; bErr.style.background = ''; });
+              bErr.addEventListener('click', () => { simAns[q.id] = 'err'; saveSim(); updSimStats(); bErr.style.background = 'var(--terracotta-bg)'; bOk.style.background = ''; });
+            } else {
+              card.innerHTML = `
+                <div class="quiz-q"><span class="quiz-tag">${q.tag}</span>${q.q}</div>
+                <div class="quiz-options">${q.opts.map((o, i) => {
+                  let c = 'quiz-opt';
+                  if (done) { if (i === q.ans) c += ' correct'; else if (i === a) c += ' wrong'; }
+                  return `<button type="button" class="${c}" data-i="${i}" ${done ? 'disabled' : ''}>${String.fromCharCode(97 + i)}) ${o}</button>`;
+                }).join('')}</div>
+                <div class="quiz-feedback" style="display:${done ? 'block' : 'none'};">
+                  ${done ? `<strong style="color:${a === q.ans ? 'var(--emerald)' : 'var(--terracotta)'};">${a === q.ans ? '✔ Correto!' : '✘ Incorreto.'}</strong> ${q.exp}` : ''}
+                </div>
+              `;
+              if (!done) {
+                const btns = card.querySelectorAll('.quiz-opt'), fb = card.querySelector('.quiz-feedback');
+                btns.forEach((b) => b.addEventListener('click', () => {
+                  const idx = parseInt(b.dataset.i, 10); simAns[q.id] = idx; saveSim();
+                  btns.forEach((x) => (x.disabled = true));
+                  if (idx === q.ans) { b.classList.add('correct'); fb.innerHTML = `<strong style="color:var(--emerald);">✔ Correto!</strong> ${q.exp}`; }
+                  else { b.classList.add('wrong'); btns[q.ans].classList.add('correct'); fb.innerHTML = `<strong style="color:var(--terracotta);">✘ Incorreto.</strong> ${q.exp}`; }
+                  fb.style.display = 'block'; updSimStats();
+                }));
+              }
+            }
+            simCont.appendChild(card);
+          });
+        }
+        document.querySelectorAll('#simFilters .qfilter-btn').forEach((b) => b.addEventListener('click', () => {
+          document.querySelectorAll('#simFilters .qfilter-btn').forEach((x) => x.classList.remove('active'));
+          b.classList.add('active'); simFilter = b.dataset.sf; renderSim();
+        }));
+        document.getElementById('btnSimShuffle').addEventListener('click', () => { simOrder.sort(() => Math.random() - 0.5); renderSim(); });
+        document.getElementById('btnSimReset').addEventListener('click', () => { simAns = {}; saveSim(); simOrder = [...SIMULADO_40Q]; renderSim(); });
+        renderSim();
+
+        // --- GERADOR DE QUIZ ---
+        let gCount = 20, gMode = 'treino', gQs = [], gAns = {}, gDone = false, gSec = 0, gTid = null, gPaused = false;
+        const gPool = SIMULADO_40Q.filter((q) => q.type !== 'comp');
+        const fmt = (s) => `${String(Math.floor(Math.max(0, s) / 60)).padStart(2, '0')}:${String(Math.max(0, s) % 60).padStart(2, '0')}`;
+
+        document.querySelectorAll('#genCountBtns .pill-btn').forEach((b) => b.addEventListener('click', () => {
+          document.querySelectorAll('#genCountBtns .pill-btn').forEach((x) => x.classList.remove('active'));
+          b.classList.add('active'); gCount = parseInt(b.dataset.gc, 10);
+        }));
+        document.querySelectorAll('#genModeBtns .pill-btn').forEach((b) => b.addEventListener('click', () => {
+          document.querySelectorAll('#genModeBtns .pill-btn').forEach((x) => x.classList.remove('active'));
+          b.classList.add('active'); gMode = b.dataset.gm;
+        }));
+
+        function stopGTimer() { if (gTid) { clearInterval(gTid); gTid = null; } }
+        document.getElementById('btnGenPause').addEventListener('click', function () { gPaused = !gPaused; this.textContent = gPaused ? '▶️ Retomar' : '⏸️ Pausar'; });
+
+        function renderGenDots() {
+          document.getElementById('genProgLbl').textContent = `${Object.keys(gAns).length} / ${gQs.length}`;
+          const dBox = document.getElementById('genDots');
+          dBox.innerHTML = gQs.map((q) => {
+            const has = gAns[q.num] !== undefined;
+            let c = 'gen-dot';
+            if (gDone || (gMode === 'treino' && has)) { if (has) c += gAns[q.num] === q.ans ? ' ok' : ' err'; }
+            else if (has) c += ' answered';
+            return `<button type="button" class="${c}" data-j="${q.num}">${q.num}</button>`;
+          }).join('');
+          dBox.querySelectorAll('.gen-dot').forEach((d) => d.addEventListener('click', () => {
+            const el = document.getElementById(`gq_${d.dataset.j}`); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }));
+        }
+
+        function renderGenList() {
+          renderGenDots();
+          const box = document.getElementById('genList'); box.innerHTML = '';
+          gQs.forEach((q) => {
+            const card = document.createElement('div'); card.className = 'quiz-card'; card.id = `gq_${q.num}`;
+            const ch = gAns[q.num], has = ch !== undefined, show = gDone || (gMode === 'treino' && has);
+            card.innerHTML = `
+              <div class="quiz-q"><span class="quiz-tag">${q.tag}</span>${q.num}. ${q.q.replace(/^\d+\.\s*/, '')}</div>
+              <div class="quiz-options">${q.opts.map((o, i) => {
+                let c = 'quiz-opt';
+                if (show) { if (i === q.ans) c += ' correct'; else if (has && i === ch) c += ' wrong'; }
+                else if (has && i === ch) c += ' selected';
+                return `<button type="button" class="${c}" data-i="${i}" ${show ? 'disabled' : ''}>${String.fromCharCode(97 + i)}) ${o}</button>`;
+              }).join('')}</div>
+              <div class="quiz-feedback" style="display:${show ? 'block' : 'none'};">${show ? `<strong style="color:${ch === q.ans ? 'var(--emerald)' : 'var(--terracotta)'};">${ch === q.ans ? '✔ Correto!' : '✘ Incorreto.'}</strong> ${q.exp}` : ''}</div>
+            `;
+            if (!show) {
+              card.querySelectorAll('.quiz-opt').forEach((btn) => btn.addEventListener('click', () => {
+                gAns[q.num] = parseInt(btn.dataset.i, 10);
+                if (gMode === 'treino') { renderGenList(); if (Object.keys(gAns).length === gQs.length) finishGen(); }
+                else { card.querySelectorAll('.quiz-opt').forEach((x) => x.classList.remove('selected')); btn.classList.add('selected'); renderGenDots(); }
+              }));
+            }
+            box.appendChild(card);
+          });
+        }
+
+        function finishGen() {
+          if (gDone) return;
+          gDone = true; stopGTimer();
+          document.getElementById('btnGenPause').style.display = 'none';
+          document.getElementById('btnGenFinish').style.display = 'none';
+          let ok = 0; const mods = {};
+          gQs.forEach((q) => {
+            const isOk = gAns[q.num] === q.ans; if (isOk) ok++;
+            if (!mods[q.mod]) mods[q.mod] = { ok: 0, tot: 0 };
+            mods[q.mod].tot++; if (isOk) mods[q.mod].ok++;
+          });
+          const pct = Math.round((ok / gQs.length) * 100);
+          let weak = null, wPct = 101;
+          Object.keys(mods).forEach((m) => { const mp = Math.round((mods[m].ok / mods[m].tot) * 100); if (mp < wPct) { wPct = mp; weak = m; } });
+          const diag = document.getElementById('genDiag');
+          diag.style.display = 'block';
+          diag.innerHTML = `<h3 style="margin-top:0;">📊 Resultado: <span style="color:${pct >= 70 ? 'var(--emerald)' : 'var(--terracotta)'};">${pct}%</span> (${ok}/${gQs.length})</h3>${weak && wPct < 100 ? `<p style="margin-bottom:0;">🎯 Ponto para revisar: <strong>${weak.toUpperCase()}</strong> (${wPct}%). <a href="#mod-${weak}" style="color:var(--terracotta); font-weight:700;">Ir para o Módulo →</a></p>` : '<p style="margin-bottom:0; color:var(--emerald); font-weight:700;">🏆 Excelente desempenho em todos os módulos!</p>'}`;
+          renderGenList();
+        }
+
+        document.getElementById('btnGenStart').addEventListener('click', () => {
+          stopGTimer();
+          const sc = document.getElementById('genScopeSel').value;
+          const base = sc === 'mix' ? gPool : gPool.filter((q) => q.mod === sc);
+          const chosen = [];
+          for (let i = 0; i < gCount; i++) chosen.push(base[i % base.length]);
+          gQs = chosen.sort(() => Math.random() - 0.5).map((q, i) => ({ ...q, num: i + 1 }));
+          gAns = {}; gDone = false; gPaused = false; gSec = gQs.length * 90;
+
+          document.getElementById('genDiag').style.display = 'none';
+          document.getElementById('genBar').style.display = 'block';
+          document.getElementById('genModeLbl').textContent = gMode === 'exame' ? '⏱️ EXAME CRONOMETRADO' : '🎓 MODO TREINO';
+          const tLbl = document.getElementById('genTimerLbl');
+          tLbl.style.display = gMode === 'exame' ? 'inline-block' : 'none';
+          tLbl.textContent = `⏱️ ${fmt(gSec)}`;
+          document.getElementById('btnGenPause').style.display = gMode === 'exame' ? 'inline-flex' : 'none';
+          document.getElementById('btnGenFinish').style.display = 'inline-flex';
+
+          if (gMode === 'exame') {
+            gTid = setInterval(() => {
+              if (gPaused || gDone) return;
+              gSec--; tLbl.textContent = `⏱️ ${fmt(gSec)}`;
+              if (gSec <= 0) finishGen();
+            }, 1000);
+          }
+          renderGenList();
+        });
+        document.getElementById('btnGenFinish').addEventListener('click', finishGen);
+      }
+
+      /* ======================================================================
+         INICIALIZAÇÃO ISOLADA (ZERO EFEITO CASCATA)
+         ====================================================================== */
+      [initCoreUI, initModuleWidgets, initArenaGames, initSimuladoAndGenerator].forEach((fn) => {
+        try { fn(); } catch (err) { console.error('Erro em', fn.name, err); }
+      });
+    });
+  </script>
+</body>
+</html>
